@@ -6,7 +6,7 @@ class NetworkData:
     station_pairs: list[dict]
     edges: list[tuple[str, str]]
     stations: list[str]
-    locations: list[dict]
+    locations: dict
     target_spacing: float
 
 @dataclass(frozen=True)

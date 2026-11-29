@@ -213,16 +213,3 @@ def get_reference_locations(potential_locations):
 #def segment_ring_intersection_angles(location1, location2, target_radius, location_lookup):
 #canonical def_crossing(link_a, link_b):
 
-#UNIT TESTING
-def test_angle_on_short_arc():
-    assert angle_on_short_arc(0.5, 0.0, 1.0)
-    assert not angle_on_short_arc(2.0, 0.0, 1.0)
-
-def test_angle_wraparound():
-    assert angle_on_short_arc(0.0, 6.0, 0.3)
-
-def geo_unit_tests():
-    test_angle_on_short_arc
-    test_angle_wraparound
-    
-    

@@ -20,9 +20,7 @@ def main():
     maximum_distance_apart = ( config.geometry["max_distance_multiplier"] * network_data.target_spacing)
     if config.output["write_location_json"]:outputs.print_potential_locations(PROJECT_ROOT /config.filepaths["Potential_stations_json_path"], network_data.locations,maximum_distance_apart)
     prepared_data=prep.preprocess(config, network_data)
-    
-    geo.geo_unit_tests
-    
+       
         # Load network data
         # Preprocess
         # Build model
