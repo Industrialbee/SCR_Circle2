@@ -1,6 +1,5 @@
 
 import get_data 
-import geometry as geo
 import preprocessing as prep
 import outputs 
 

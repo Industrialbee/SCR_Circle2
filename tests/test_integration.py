@@ -1,0 +1,110 @@
+import math
+import pytest
+import preprocessing as prep
+from itertools import product
+from get_data import ConfigData, NetworkData
+
+def make_test_config(enabled=True):
+    return ConfigData(
+        operator="Test",
+        geometry={"max_distance_multiplier": 2.0, "max_ring_difference": 1},
+        filepaths={},
+        preprocessing={"degree_feasibility": enabled, "common_neighbour": enabled, "combined_neighbour_capacity": enabled},
+        constraints={"same_ring_blocking": enabled, "key_station_symmetry": enabled, "crossing_generation": enabled},
+        symmetry={"key_station_mode": "manual", "key_station": "A"},
+        solver={},
+        output={}
+    )
+
+def make_test_network():
+    #Simple network
+    #2 stations, 1 edge
+    #4 locations - equally located around a single of radius 10
+    locations = [
+        {"Location": "L1", "Ring": 1, "Slot": 0, "Theta": 0.0, "Radius": 10, "X": 10, "Y": 0},
+        {"Location": "L2", "Ring": 1, "Slot": 1, "Theta": math.pi / 2, "Radius": 10, "X": 0, "Y": 10 },
+        {"Location": "L3", "Ring": 1, "Slot": 2, "Theta": math.pi, "Radius": 10, "X": -10, "Y": 0},
+        {"Location": "L4", "Ring": 1, "Slot": 3, "Theta": 3 * math.pi / 2, "Radius": 10, "X": 0, "Y": -10}
+    ]
+    return NetworkData(
+        station_pairs=[{"Operator": "Test", "FirstStation": "A", "SecondStation": "B"}],
+        edges=[("A", "B")],
+        stations=["A", "B"],
+        locations={"TargetSpacing": 10,"Locations": locations},
+        target_spacing=10
+    )
+
+def test_preprocess_basic():
+    # Arrange
+    config = make_test_config(enabled=False)
+    network_data = make_test_network()
+
+    # Act
+    prepared_data = prep.preprocess(config, network_data)
+
+    # Assert
+    assert isinstance(prepared_data, prep.PlacementData)
+
+    assert len(prepared_data.stations) == 2
+    assert len(prepared_data.edges) == 1
+    assert len(prepared_data.location_names) == 4
+    assert len(prepared_data.valid_station_locations) == 8
+    assert len(prepared_data.valid_z) == 12
+    assert len(prepared_data.z_start_indices) == 4
+    assert len(prepared_data.z_end_indices) == 4
+
+@pytest.mark.parametrize(
+    "enabled",
+    [
+        pytest.param(True, id="all-enabled"),
+        pytest.param(False, id="all-disabled")
+    ]
+)
+def test_preprocess_optional_features(enabled):
+    config = make_test_config(enabled)
+    network_data = make_test_network()
+    prepared_data = prep.preprocess(config, network_data)
+    if enabled:
+        assert prepared_data.key_station == "A"
+        assert prepared_data.reference_locations == ["L1"]
+        assert len(prepared_data.physical_links) == 6
+        assert len(prepared_data.z_by_physical_link) == 6
+        assert len(prepared_data.blocking_locations) == 12
+    else:
+        assert prepared_data.key_station is None
+        assert prepared_data.reference_locations == []
+        assert prepared_data.physical_links == set()
+        assert prepared_data.z_by_physical_link == {}
+        assert prepared_data.blocking_locations == {}
+        assert prepared_data.blocking_constraints == []
+
+@pytest.mark.parametrize(
+    "degree, common, combined, blocking, symmetry, crossing", product([False, True], repeat=6))
+
+def test_all_constraint_combinations(degree, common, combined, blocking, symmetry, crossing):
+    config = make_test_config(enabled=False)
+    config.preprocessing["degree_feasibility"] = degree
+    config.preprocessing["common_neighbour"] = common
+    config.preprocessing["combined_neighbour_capacity"] = combined
+    config.constraints["same_ring_blocking"] = blocking
+    config.constraints["key_station_symmetry"] = symmetry
+    config.constraints["crossing_generation"] = crossing
+
+    network_data = make_test_network()
+    prepared_data = prep.preprocess(config, network_data)
+
+    assert len(prepared_data.valid_station_locations) == 8
+    assert len(prepared_data.valid_z) == 12
+    assert len(prepared_data.physical_links) == (6 if crossing else 0)
+    assert prepared_data.key_station == ("A" if symmetry else None)
+    assert len(prepared_data.blocking_locations) == (12 if blocking else 0)
+
+def test_preprocess_index_consistency():
+    config = make_test_config()
+    network_data = make_test_network()
+    prepared_data = prep.preprocess(config, network_data)
+    valid_x = set(prepared_data.valid_station_locations)
+    for s1, s2, l1, l2 in prepared_data.valid_z:
+        assert (s1, l1) in valid_x
+        assert (s2, l2) in valid_x
+

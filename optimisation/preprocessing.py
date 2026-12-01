@@ -96,14 +96,16 @@ def get_valid_z_indices(edges, valid_location_pairs, x_locations_by_station, sta
             valid_z.append((station1, station2, location1, location2))
     return valid_z
 
-def build_location_graph(potential_locations, config):
+def build_location_graph(potential_locations, geometry_config):
     locations = potential_locations["Locations"]
-    location_graph = build_location_graph(potential_locations, config.geometry)
-    location_names = location_graph["location_names"]
-    location_lookup = location_graph["location_lookup"]
-    valid_location_pairs = location_graph["valid_location_pairs"]
-
-    #valid_location_pairs = get_valid_location_pairs(locations, potential_locations["TargetSpacing"], geometry_config["max_distance_multiplier"], geometry_config["max_ring_difference"])
+    location_lookup = {row["Location"]: row for row in locations}
+    location_names = list(location_lookup)
+    valid_location_pairs = get_valid_location_pairs(
+        locations,
+        potential_locations["TargetSpacing"],
+        geometry_config["max_distance_multiplier"],
+        geometry_config["max_ring_difference"]
+    )
     location_neighbours = {location: set() for location in location_names}
     for location1, location2 in valid_location_pairs:
         location_neighbours[location1].add(location2)
@@ -178,7 +180,14 @@ def preprocess(config, network_data):
     stations = network_data.stations
     edges = network_data.edges
     # 1. Construct location graph
-    location_names, location_lookup, valid_location_pairs, location_neighbours,location_neighbour_count, location_pair_distances =build_location_graph(potential_locations, config.geometry)
+    location_graph = build_location_graph(potential_locations,  config.geometry)
+    location_names = location_graph["location_names"]
+    location_lookup = location_graph["location_lookup"]
+    valid_location_pairs = location_graph["valid_location_pairs"]
+    location_neighbours = location_graph["location_neighbours"]
+    location_neighbour_count = location_graph["location_neighbour_count"]
+    location_pair_distances = location_graph["location_pair_distances"]
+
     # 2. Construct station graph
     station_neighbours = get_station_neighbours(stations, edges)    
     station_degree = {station: len(neighbours) for station, neighbours in station_neighbours.items()}
@@ -191,9 +200,6 @@ def preprocess(config, network_data):
     if config.constraints["key_station_symmetry"]:
         key_station = get_key_station(edges, mode=config.symmetry["key_station_mode"],key_station=config.symmetry["key_station"])
         reference_locations = geo.get_reference_locations(potential_locations["Locations"])
-    valid_reference_locations = [location for location in reference_locations if location in x_locations_by_station[key_station]]
-    if not valid_reference_locations:
-        raise ValueError(f"No valid reference locations for {key_station}")
     print("Key station:", key_station)
     print("Reference locations:", reference_locations)
 
@@ -210,14 +216,6 @@ def preprocess(config, network_data):
         blocking_locations, blocking_constraints = (prepare_blocking_constraints(valid_location_pairs, valid_z, location_lookup, ring_locations))
         print("Blocking locations:",len(blocking_locations))
         print("Blocking constraints:",len(blocking_constraints))
-    # edges with no valid z placements
-    if config.constraints["key_station_symmetry"]:
-        z_count_by_edge = {(station1, station2): 0 for station1, station2 in edges}
-        for station1, station2, location1, location2 in valid_z:
-            z_count_by_edge[(station1, station2)] += 1
-        for edge, count in z_count_by_edge.items():
-            if count == 0:
-                print("NO VALID Z FOR EDGE:", edge)
     physical_links = set()
     z_by_physical_link = {}
     if config.constraints["crossing_generation"]:
