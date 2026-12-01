@@ -130,13 +130,34 @@ def test_build_physical_links_empty():
 @pytest.mark.parametrize(
     "use_common, use_combined, expected_valid_z",
     [
-        pytest.param(True,  True,  0, id="both switches"),
-        pytest.param(True,  False, 0, id="common use only"),
-        pytest.param(False, True,  0, id="combined capacity only"),
-        pytest.param(False, False, 1, id="neither switch")
+        pytest.param(True,  True,  [], id="both switches"),
+        pytest.param(True,  False, [], id="common use only"),
+        pytest.param(False, True,  [], id="combined capacity only"),
+        pytest.param(False, False, [("A", "B", "L1", "L2")], id="neither switch")
     ]
 )
 def test_get_valid_z_indices(use_common, use_combined, expected_valid_z):
+    edges = [("A", "B")]
+
+    valid_location_pairs = [("L1", "L2")]
+
+    x_locations_by_station = {
+        "A": {"L1"},
+        "B": {"L2"},
+        "C": set()
+    }
+
+    station_neighbours = {
+        "A": {"B", "C"},
+        "B": {"A", "C"},
+        "C": {"A", "B"}
+    }
+
+    location_neighbours = {
+        "L1": {"L2"},
+        "L2": {"L1"}
+    }
+
     test_valid_z = prep.get_valid_z_indices(edges, valid_location_pairs, x_locations_by_station, station_neighbours, location_neighbours, use_common_neighbour=use_common, use_combined_neighbour_capacity=use_combined)
     assert  test_valid_z==expected_valid_z
 
