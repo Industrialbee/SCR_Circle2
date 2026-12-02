@@ -3,6 +3,7 @@ import pytest
 import preprocessing as prep
 from itertools import product
 from get_data import ConfigData, NetworkData
+import model as mdl
 
 def make_test_config(enabled=True):
     return ConfigData(
@@ -79,8 +80,8 @@ def test_preprocess_optional_features(enabled):
         assert prepared_data.blocking_constraints == []
 
 @pytest.mark.parametrize(
-    "degree, common, combined, blocking, symmetry, crossing", product([False, True], repeat=6))
-
+    "degree, common, combined, blocking, symmetry, crossing", list(product([False, True], repeat=6)))
+    
 def test_all_constraint_combinations(degree, common, combined, blocking, symmetry, crossing):
     config = make_test_config(enabled=False)
     config.preprocessing["degree_feasibility"] = degree
@@ -108,3 +109,33 @@ def test_preprocess_index_consistency():
         assert (s1, l1) in valid_x
         assert (s2, l2) in valid_x
 
+def test_model_construction():
+    config = make_test_config(enabled=True)
+    network_data = make_test_network()
+    prepared_data = prep.preprocess(config, network_data)
+    placement_model = mdl.build_model(prepared_data, config)
+
+    assert len(placement_model.x) == 8
+    assert len(placement_model.y) == 4
+    assert len(placement_model.z) == 12
+    assert len(placement_model.w) == 6
+
+    assert len(placement_model.one_location_per_station) == 2
+    assert len(placement_model.location_occupancy) == 4
+    assert len(placement_model.edge_start_location) == 4
+    assert len(placement_model.edge_end_location) == 4
+    assert placement_model.nvariables() == 30
+    assert placement_model.nconstraints() == 21
+
+@pytest.mark.parametrize("enabled", [True, False])
+def test_model_optional_components(enabled):
+    config = make_test_config(enabled)
+    network_data = make_test_network()
+    prepared_data = prep.preprocess(config, network_data)
+    placement_model = mdl.build_model(prepared_data, config)
+
+    assert hasattr(placement_model, "blocking_location" ) == enabled
+    assert hasattr(placement_model, "key_station_reference") == enabled
+    assert hasattr(placement_model, "physical_link_usage") == enabled
+    assert hasattr(placement_model, "crossing_links") == enabled
+    assert hasattr(placement_model, "enabled") == w
