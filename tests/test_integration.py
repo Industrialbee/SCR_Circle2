@@ -4,6 +4,8 @@ import preprocessing as prep
 from itertools import product
 from get_data import ConfigData, NetworkData
 import model as mdl
+import math
+import solver as slv
 
 def make_test_config(enabled=True):
     return ConfigData(
@@ -138,4 +140,25 @@ def test_model_optional_components(enabled):
     assert hasattr(placement_model, "key_station_reference") == enabled
     assert hasattr(placement_model, "physical_link_usage") == enabled
     assert hasattr(placement_model, "crossing_links") == enabled
-    assert hasattr(placement_model, "enabled") == w
+    assert hasattr(placement_model, "w") == enabled
+
+def test_solve_small_network():
+    config = make_test_config(enabled=True)
+    config.solver.update({
+        "name": "appsi_highs",
+        "time_limit": 10,
+        "max_crossing_iterations": 3
+    })
+    network_data = make_test_network()
+    prepared_data = prep.preprocess(config, network_data)
+    placement_model = mdl.build_model(prepared_data, config)
+    solve_data = slv.solve_model(placement_model, prepared_data, config)
+    solution = solve_data.best_solution
+    assert solution is not None
+    assert solution.objective_value == pytest.approx(10 * math.sqrt(2))
+    assert len(solution.assignments) == 2
+    occupied_locations = {row["Location"] for row in solution.assignments}
+    assert len(occupied_locations) == 2
+    assert solution.crossings == []
+    assert solve_data.iterations == 1
+    assert solve_data.stop_reason == "no_crossings"
