@@ -1,63 +1,5 @@
 import pyomo.environ as pyo
 
-def one_station_per_location_rule(model, location):
-    #A location can only have one station (or be empty)
-    #return sum(model.x[station, location] for station in model.STATIONS) <= 1
-    #return sum(model.x[station, location] for station in x_stations_by_location[location]) <= 1
-    eligible_stations = x_stations_by_location[location]
-    if not eligible_stations:
-        return pyo.Constraint.Skip
-    return sum(model.x[station, location] for station in eligible_stations) <= 1
-
-
-#def build_model(stations, edges, location_names, valid_location_pairs, location_pair_distances,key_station ):
-def build_model(stations, edges, location_names, valid_station_locations, valid_z, blocking_constraints, z_start_indices, z_end_indices, location_pair_distances, key_station, z_by_physical_link, physical_links):       
-    #Create a station * location binary matrix
-    #model.x = pyo.Var(model.STATIONS, model.LOCATIONS, within=pyo.Binary)
-    #model.z=pyo.Var(model.EDGES, model.LOCATION_PAIRS, within=pyo.Binary)
-    model.x = pyo.Var(model.STATION_LOCATIONS, within=pyo.Binary)
-    model.y = pyo.Var(model.LOCATIONS, bounds=(0, 1))
-    model.z = pyo.Var(model.Z_INDEX, within=pyo.Binary)
-    
-    model.BLOCKING_INDEX = pyo.Set(dimen=4, initialize=blocking_constraints)
-
-    #model.CROSSING_Z_INDEX = pyo.Set(dimen=8, initialize=crossing_z_pairs)
-    #model.crossing_z = pyo.Constraint(model.CROSSING_Z_INDEX, rule=crossing_z_rule)
-
-    model.PHYSICAL_LINKS = pyo.Set(dimen=2, initialize=physical_links)
-    model.w = pyo.Var(model.PHYSICAL_LINKS, bounds=(0, 1))
-        
-    #model.CROSSING_LINK_INDEX = pyo.Set(dimen=4, initialize=crossing_physical_links)
-    #model.crossing_links = pyo.Constraint(model.CROSSING_LINK_INDEX, rule=crossing_link_rule)
-    model.crossing_links = pyo.ConstraintList()
-    #for l1a, l2a, l1b, l2b in new_crossings:model.crossing_links.add(model.w[l1a, l2a] +    model.w[l1b, l2b]    <= 1)
-    
-    
-    return model
-
-def output_mps(model):
-    model.write(MPS_path, format="mps",  io_options={"symbolic_solver_labels": True})
-    print("Model MPS file saved to: ",MPS_path) 
-
-def get_station_assignments(model, location_lookup):
-    assignments = []
-    #for station in model.STATIONS:
-    #    for location in model.LOCATIONS:
-    for station, location in model.STATION_LOCATIONS:
-        if pyo.value(model.x[station, location]) > 0.5:
-            loc = location_lookup[location]
-            assignments.append({"Station": station, "Location": location, "Ring": loc["Ring"], "Slot": loc["Slot"], "X": loc["X"], "Y": loc["Y"]})
-    return assignments
-
-def crossing_link_rule(model, location1a, location2a, location1b, location2b):
-    return (model.w[location1a, location2a] + model.w[location1b, location2b]    <= 1)
-
-def get_used_physical_links(model):
-    return [(location1, location2) for location1, location2 in model.PHYSICAL_LINKS if pyo.value(model.w[location1, location2]) > 0.5 ]
-
-#######################################################
-
-import pyomo.environ as pyo
 def add_sets(model, prepared_data):
     model.STATIONS = pyo.Set(initialize=prepared_data.stations, ordered=True)
     model.LOCATIONS = pyo.Set(initialize=prepared_data.location_names, ordered=True)
@@ -80,6 +22,7 @@ def add_core_constraints(model, prepared_data):
 
     # Location occupancy
     def location_occupancy_rule(model, location):
+    #A location can only have one station (or be empty)
         eligible_stations = (prepared_data.x_stations_by_location[location])
         return model.y[location] == sum(model.x[station, location] for station in eligible_stations)
 

@@ -1,94 +1,30 @@
 [
   {
     "Station": "Airport Central",
-    "Location": "R0003_S00001",
+    "Location": "R0003_S00000",
     "Ring": 3,
-    "Slot": 1,
-    "X": 38.74332644514524,
-    "Y": 9.947595486594192
+    "Slot": 0,
+    "X": 40.0,
+    "Y": 0.0
   },
   {
     "Station": "Airport Parkway",
-    "Location": "R0005_S00000",
-    "Ring": 5,
+    "Location": "R0001_S00000",
+    "Ring": 1,
     "Slot": 0,
-    "X": 60.0,
+    "X": 20.0,
     "Y": 0.0
   },
   {
     "Station": "Berrily",
-    "Location": "R0007_S00000",
-    "Ring": 7,
-    "Slot": 0,
-    "X": 80.0,
-    "Y": 0.0
+    "Location": "R0003_S00002",
+    "Ring": 3,
+    "Slot": 2,
+    "X": 35.052267201754546,
+    "Y": 19.270146964068612
   },
   {
     "Station": "Elsemere Junction",
-    "Location": "R0006_S00000",
-    "Ring": 6,
-    "Slot": 0,
-    "X": 69.82164802271775,
-    "Y": 4.993742823946263
-  },
-  {
-    "Station": "Hampton Hargate",
-    "Location": "R0006_S00043",
-    "Ring": 6,
-    "Slot": 43,
-    "X": 69.82164802271775,
-    "Y": -4.993742823946309
-  },
-  {
-    "Station": "Leighton Stepford Road",
-    "Location": "R0005_S00037",
-    "Ring": 5,
-    "Slot": 37,
-    "X": 59.18167820416335,
-    "Y": -9.875675416844024
-  },
-  {
-    "Station": "Morganstown",
-    "Location": "R0005_S00001",
-    "Ring": 5,
-    "Slot": 1,
-    "X": 59.18167820416334,
-    "Y": 9.875675416844034
-  },
-  {
-    "Station": "St Helens Bridge",
-    "Location": "R0006_S00001",
-    "Ring": 6,
-    "Slot": 1,
-    "X": 68.40028061798117,
-    "Y": 14.879570268708365
-  },
-  {
-    "Station": "Stepford Central",
-    "Location": "R0004_S00001",
-    "Ring": 4,
-    "Slot": 1,
-    "X": 47.70696282000244,
-    "Y": 14.968156148667896
-  },
-  {
-    "Station": "Stepford East",
-    "Location": "R0004_S00000",
-    "Ring": 4,
-    "Slot": 0,
-    "X": 49.74346616959476,
-    "Y": 5.058416099371608
-  },
-  {
-    "Station": "Terminal 1",
-    "Location": "R0003_S00024",
-    "Ring": 3,
-    "Slot": 24,
-    "X": 38.743326445145236,
-    "Y": -9.947595486594214
-  },
-  {
-    "Station": "Terminal 2",
     "Location": "R0002_S00000",
     "Ring": 2,
     "Slot": 0,
@@ -96,7 +32,23 @@
     "Y": 4.937837708422017
   },
   {
-    "Station": "Terminal 3",
+    "Station": "Hampton Hargate",
+    "Location": "R0001_S00012",
+    "Ring": 1,
+    "Slot": 12,
+    "X": 17.7091205130642,
+    "Y": -9.294463440875369
+  },
+  {
+    "Station": "Leighton Stepford Road",
+    "Location": "R0002_S00017",
+    "Ring": 2,
+    "Slot": 17,
+    "X": 26.384212536194664,
+    "Y": -14.278421791112224
+  },
+  {
+    "Station": "Morganstown",
     "Location": "R0002_S00018",
     "Ring": 2,
     "Slot": 18,
@@ -104,11 +56,59 @@
     "Y": -4.937837708422012
   },
   {
-    "Station": "Water Newton",
+    "Station": "St Helens Bridge",
+    "Location": "R0003_S00001",
+    "Ring": 3,
+    "Slot": 1,
+    "X": 38.74332644514524,
+    "Y": 9.947595486594192
+  },
+  {
+    "Station": "Stepford Central",
+    "Location": "R0002_S00001",
+    "Ring": 2,
+    "Slot": 1,
+    "X": 26.38421253619467,
+    "Y": 14.278421791112207
+  },
+  {
+    "Station": "Stepford East",
+    "Location": "R0001_S00001",
+    "Ring": 1,
+    "Slot": 1,
+    "X": 17.7091205130642,
+    "Y": 9.29446344087537
+  },
+  {
+    "Station": "Terminal 1",
+    "Location": "R0004_S00000",
+    "Ring": 4,
+    "Slot": 0,
+    "X": 49.74346616959476,
+    "Y": 5.058416099371608
+  },
+  {
+    "Station": "Terminal 2",
     "Location": "R0004_S00030",
     "Ring": 4,
     "Slot": 30,
     "X": 49.74346616959476,
     "Y": -5.058416099371598
+  },
+  {
+    "Station": "Terminal 3",
+    "Location": "R0005_S00000",
+    "Ring": 5,
+    "Slot": 0,
+    "X": 60.0,
+    "Y": 0.0
+  },
+  {
+    "Station": "Water Newton",
+    "Location": "R0003_S00024",
+    "Ring": 3,
+    "Slot": 24,
+    "X": 38.743326445145236,
+    "Y": -9.947595486594214
   }
 ]
