@@ -106,4 +106,27 @@ def test_get_valid_z_indices(use_common, use_combined, expected_valid_z):
     test_valid_z = prep.get_valid_z_indices(edges, valid_location_pairs, x_locations_by_station, station_neighbours, location_neighbours, use_common_neighbour=use_common, use_combined_neighbour_capacity=use_combined)
     assert  test_valid_z==expected_valid_z
 
+def test_prune_key_station_locations():
 
+    valid_x = [
+        ("A", "L1"),
+        ("A", "L2"),
+        ("A", "L3"),
+        ("B", "L1"),
+        ("B", "L2")
+    ]
+
+    actual = prep.prune_key_station_locations(
+        valid_x,
+        key_station="A",
+        reference_locations=["L1", "L3"]
+    )
+
+    expected = [
+        ("A", "L1"),
+        ("A", "L3"),
+        ("B", "L1"),
+        ("B", "L2")
+    ]
+
+    assert actual == expected
