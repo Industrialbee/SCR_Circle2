@@ -1,5 +1,6 @@
 import pytest
 import preprocessing as prep
+import math
 
 
 @pytest.mark.parametrize(
@@ -139,4 +140,33 @@ def test_early_key_station_pruning(early_pruning):
         assert len(prepared_data.valid_station_locations) == 8
         assert len(prepared_data.valid_z) == 12
     assert len(prepared_data.x_locations_by_station["B"]) == 4
-    
+
+
+
+def test_prepare_physical_blocking_constraints():
+    location_lookup = {}
+    for i in range(6):
+        theta = i * math.pi / 3
+        name = f"L{i + 1}"
+        location_lookup[name] = {
+            "Location": name,
+            "Ring": 1,
+            "Slot": i,
+            "Theta": theta,
+            "Radius": 10,
+            "X": 10 * math.cos(theta),
+            "Y": 10 * math.sin(theta)
+        }
+
+    ring_locations = {1: ["L1", "L2", "L3", "L4", "L5", "L6"]}
+    physical_links = {
+        ("L1", "L2"),
+        ("L1", "L3"),
+        ("L1", "L4")
+    }
+
+    blockers, indices = (prep.prepare_physical_blocking_constraints(physical_links, location_lookup, ring_locations) )
+
+    assert blockers == {("L1", "L3"): {"L2"}}
+    assert indices == [("L1", "L3")]
+
