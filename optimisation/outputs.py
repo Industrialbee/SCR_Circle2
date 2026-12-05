@@ -43,4 +43,4 @@ def print_solve_summary(solve_data):
         print("Detected crossings:", len(solution.crossings))
         if solution.crossings:
             print("Diagnostic layout only: crossings remain.")
-a
+
