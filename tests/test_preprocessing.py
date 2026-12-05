@@ -144,7 +144,7 @@ def test_early_key_station_pruning(early_pruning):
 
 
 def test_prepare_physical_blocking_constraints():
-    location_lookup = {}
+        location_lookup = {}
     for i in range(6):
         theta = i * math.pi / 3
         name = f"L{i + 1}"

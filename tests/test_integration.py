@@ -162,3 +162,29 @@ def test_solve_small_network():
     assert solution.crossings == []
     assert solve_data.iterations == 1
     assert solve_data.stop_reason == "no_crossings"
+
+@pytest.mark.parametrize("early_pruning", [True, False])
+def test_early_key_station_pruning(early_pruning):
+    config = make_test_config(enabled=True)
+    config.preprocessing["early_key_station_pruning"] = early_pruning
+    prepared_data = prep.preprocess(config, make_test_network())
+    if early_pruning:
+        assert len(prepared_data.valid_station_locations) == 5
+        assert len(prepared_data.valid_z) == 3
+        assert prepared_data.x_locations_by_station["A"] == {"L1"}
+    else:
+        assert len(prepared_data.valid_station_locations) == 8
+        assert len(prepared_data.valid_z) == 12
+    assert len(prepared_data.x_locations_by_station["B"]) == 4
+
+def test_physical_blocking_without_crossings():
+    config = make_test_config(enabled=True)
+    config.constraints["blocking_by_physical_link"] = True
+    config.constraints["crossing_generation"] = False
+
+    prepared_data = prep.preprocess(config, make_test_network())
+    placement_model = mdl.build_model(prepared_data, config)
+
+    assert hasattr(placement_model, "w")
+    assert hasattr(placement_model, "blocking_location")
+    assert not hasattr(placement_model, "crossing_links")
