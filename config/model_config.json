@@ -34,7 +34,7 @@
   "solver": {
     "name": "appsi_highs",
     "time_limit": 120,
-    "max_crossing_iterations": 3
+    "max_crossing_iterations": 1
   },
 
   "output": {
