@@ -78,24 +78,48 @@ def add_key_station_constraint(model, prepared_data):
         ) == 1
     )
 
-def add_crossing_components(model, prepared_data):
-    model.PHYSICAL_LINKS = pyo.Set(dimen=2, initialize=sorted(prepared_data.physical_links))
+def add_physical_link_components(model, prepared_data):
+    model.PHYSICAL_LINKS = pyo.Set(dimen=2,   initialize=sorted(prepared_data.physical_links) )
     model.w = pyo.Var(model.PHYSICAL_LINKS, bounds=(0, 1))
 
     def physical_link_usage_rule(model, location1, location2):
         z_indices = prepared_data.z_by_physical_link[(location1, location2)]
         return model.w[location1, location2] == sum(model.z[z_index] for z_index in z_indices)
-            
+
     model.physical_link_usage = pyo.Constraint(model.PHYSICAL_LINKS, rule=physical_link_usage_rule)
-    model.crossing_links = pyo.ConstraintList()
+
+def add_physical_blocking_constraints(model, prepared_data):
+    model.BLOCKING_INDEX = pyo.Set(dimen=2, initialize=prepared_data.blocking_constraints)
+    
+    def blocking_location_rule(model, location1, location2):
+        blockers = prepared_data.blocking_locations[(location1, location2)]
+        return ( sum(model.y[blocker] for blocker in blockers) <= len(blockers) * (1 - model.w[location1, location2]))
+
+    model.blocking_location = pyo.Constraint( model.BLOCKING_INDEX,rule=blocking_location_rule)
 
 def add_optional_constraints(model, prepared_data, config):
-    if config.constraints["same_ring_blocking"]: 
-        add_blocking_constraints(model, prepared_data)
+    use_blocking = config.constraints["same_ring_blocking"]
+    blocking_by_link = (use_blocking and config.constraints.get("blocking_by_physical_link", False))
+    use_crossings = config.constraints["crossing_generation"]
+
+    # Shared physical-link components
+    if use_crossings or blocking_by_link:
+        add_physical_link_components(model, prepared_data)
+
+    # Blocking constraints
+    if use_blocking:
+        if blocking_by_link:
+            add_physical_blocking_constraints(model, prepared_data)
+        else:
+            add_blocking_constraints(model, prepared_data)
+
+    # Key station constraint
     if config.constraints["key_station_symmetry"]:
         add_key_station_constraint(model, prepared_data)
-    if config.constraints["crossing_generation"]:
-        add_crossing_components(model, prepared_data)
+
+    # Crossing constraint generation
+    if use_crossings:
+        model.crossing_links = pyo.ConstraintList()
 
 def add_objective(model, prepared_data):
     #Real objective - minimise distance between the chosen location of A and the chosen location of B    

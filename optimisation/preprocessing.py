@@ -151,6 +151,15 @@ def prepare_blocking_constraints(valid_location_pairs, valid_z, location_lookup,
     blocking_locations = {(l1, l2): geo.get_blocking_locations(l1, l2, location_lookup, ring_locations) for l1, l2 in valid_location_pairs}
     blocking_constraints = [(s1, s2, l1, l2) for s1, s2, l1, l2 in valid_z if blocking_locations[(l1, l2)]]
     return (blocking_locations, blocking_constraints)
+
+def prepare_physical_blocking_constraints(physical_links, location_lookup, ring_locations):
+    blocking_locations = {}
+    for l1, l2 in sorted(physical_links):
+        blockers = geo.get_blocking_locations(l1, l2, location_lookup, ring_locations)
+        if blockers:
+            blocking_locations[(l1, l2)] = blockers
+    blocking_constraints = list(blocking_locations)
+    return blocking_locations, blocking_constraints
     
 def build_physical_links(valid_z):
     z_by_physical_link = {}
@@ -175,6 +184,15 @@ def validate_placement_data(prepared_data, config):
         if not eligible & reference:
             raise ValueError(f"No valid reference location " f"for {key_station}")
 
+def prune_key_station_locations(valid_station_locations, key_station, reference_locations):
+    reference_set = set(reference_locations)
+    #return [(station, location) for station, location in valid_station_locations if (station != key_stationor location in reference_set)]
+    return [
+    (station, location)
+    for station, location in valid_station_locations
+    if (station != key_station or location in reference_set )
+    ]
+
 def preprocess(config, network_data):
     potential_locations = network_data.locations
     stations = network_data.stations
@@ -192,34 +210,56 @@ def preprocess(config, network_data):
     station_neighbours = get_station_neighbours(stations, edges)    
     station_degree = {station: len(neighbours) for station, neighbours in station_neighbours.items()}
     # 3. Generate x indices and lookups
-    valid_station_locations = get_valid_station_locations(stations,location_names,station_degree,location_neighbour_count, config.preprocessing["degree_feasibility"])    
-    x_locations_by_station, x_stations_by_location = build_x_lookups(stations, location_names, valid_station_locations)
-    #Get reference locations and key station
+    # 3a. Select key station and reference locations
     key_station = None
     reference_locations = []
     if config.constraints["key_station_symmetry"]:
-        key_station = get_key_station(edges, mode=config.symmetry["key_station_mode"],key_station=config.symmetry["key_station"])
+        key_station = get_key_station(edges, mode=config.symmetry["key_station_mode"], key_station=config.symmetry["key_station"])
         reference_locations = geo.get_reference_locations(potential_locations["Locations"])
     print("Key station:", key_station)
     print("Reference locations:", reference_locations)
+    
+    # 3b. Generate eligible x indices
+    valid_station_locations = get_valid_station_locations(stations, location_names, station_degree, location_neighbour_count, config.preprocessing["degree_feasibility"])
+    
+    # 3c. Apply early key-station pruning
+    if (config.constraints["key_station_symmetry"] and config.preprocessing.get("early_key_station_pruning", False)):
+        original_count = len(valid_station_locations)
+        valid_station_locations = (prune_key_station_locations(valid_station_locations, key_station, reference_locations))        
+        print("Key station x indices removed:", original_count - len(valid_station_locations) )
+        
+    # 3d. Generate x lookup dictionaries
+    x_locations_by_station, x_stations_by_location = (build_x_lookups(stations, location_names, valid_station_locations ))
 
 
     # 4. Generate z indices and lookups
     valid_z =get_valid_z_indices(edges, valid_location_pairs, x_locations_by_station, station_neighbours, location_neighbours, use_common_neighbour = config.preprocessing["common_neighbour"], use_combined_neighbour_capacity = config.preprocessing["combined_neighbour_capacity"])
     z_outgoing, z_incoming = build_z_lookups(valid_z)
     z_start_indices, z_end_indices = (build_z_constraint_indices(edges, x_locations_by_station))
+    
     # 5. Prepare optional constraints
-    blocking_locations = {}
-    blocking_constraints = []
-    if config.constraints["same_ring_blocking"]:
-        ring_locations = geo.get_ring_locations(potential_locations["Locations"])
-        blocking_locations, blocking_constraints = (prepare_blocking_constraints(valid_location_pairs, valid_z, location_lookup, ring_locations))
-        print("Blocking locations:",len(blocking_locations))
-        print("Blocking constraints:",len(blocking_constraints))
+    use_blocking = config.constraints["same_ring_blocking"]
+    blocking_by_link = (use_blocking and config.constraints.get("blocking_by_physical_link", False ))
+    use_crossings = config.constraints["crossing_generation"]
+    
+    # Physical links required by either constraint family
     physical_links = set()
     z_by_physical_link = {}
-    if config.constraints["crossing_generation"]:
+    if use_crossings or blocking_by_link:
         physical_links, z_by_physical_link = (build_physical_links(valid_z))
+    
+    # Prepare blocking constraints
+    blocking_locations = {}
+    blocking_constraints = []
+    if use_blocking:
+        ring_locations = geo.get_ring_locations(potential_locations["Locations"])
+        if blocking_by_link:
+            blocking_locations, blocking_constraints = (prepare_physical_blocking_constraints(physical_links,location_lookup,ring_locations))
+        else:
+            blocking_locations, blocking_constraints = (prepare_blocking_constraints(valid_location_pairs, valid_z, location_lookup, ring_locations ))
+        print("Blocking locations:", len(blocking_locations))
+        print("Blocking constraints:", len(blocking_constraints))
+    
     
     # 6. Construct prepared data object
     prepared_data= PlacementData(

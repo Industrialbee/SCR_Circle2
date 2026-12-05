@@ -17,14 +17,16 @@
   "preprocessing": {
     "degree_feasibility": true,
     "common_neighbour": true,
-    "combined_neighbour_capacity": true
+    "combined_neighbour_capacity": true,
+    "early_key_station_pruning": true
   },
-
+   
   "constraints": {
     "same_ring_blocking": true,
+    "blocking_by_physical_link": true,
     "key_station_symmetry": true,
     "crossing_generation": true
-  },
+},
 
   "symmetry": {
     "key_station_mode": "degree",
