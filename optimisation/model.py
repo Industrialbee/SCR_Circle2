@@ -12,8 +12,8 @@ def add_sets(model, prepared_data):
 def add_variables(model):
     model.x = pyo.Var(model.STATION_LOCATIONS, within=pyo.Binary)
     model.y = pyo.Var(model.LOCATIONS, bounds=(0, 1))
-    #model.z = pyo.Var(model.Z_INDEX, within=pyo.Binary)
-    model.z = pyo.Var(model.Z_INDEX, bounds=(0,1))
+    model.z = pyo.Var(model.Z_INDEX, within=pyo.Binary)
+    #model.z = pyo.Var(model.Z_INDEX, bounds=(0,1))
 
 def add_core_constraints(model, prepared_data):
     # One location per station
