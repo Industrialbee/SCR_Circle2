@@ -14,18 +14,21 @@
   "Model_output":"model_output"
   },
   
-  "preprocessing": {
+"preprocessing": {
     "degree_feasibility": true,
     "common_neighbour": true,
     "combined_neighbour_capacity": true,
-    "early_key_station_pruning": true
-  },
-   
-  "constraints": {
+    "early_key_station_pruning": true,
+    "iterative_eligibility_pruning": true
+},
+
+"constraints": {
     "same_ring_blocking": true,
     "blocking_by_physical_link": true,
+    "individual_blocking_constraints": true,
     "key_station_symmetry": true,
-    "crossing_generation": true
+    "crossing_generation": true,
+    "physical_link_endpoint_inequalities": true
 },
 
   "symmetry": {
@@ -35,7 +38,7 @@
 
   "solver": {
     "name": "appsi_highs",
-    "time_limit": 120,
+    "time_limit": 240,
     "max_crossing_iterations": 1
   },
 

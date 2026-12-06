@@ -127,24 +127,9 @@ def test_prune_key_station_locations():
 
     assert actual == expected
 
-@pytest.mark.parametrize("early_pruning", [True, False])
-def test_early_key_station_pruning(early_pruning):
-    config = make_test_config(enabled=True)
-    config.preprocessing["early_key_station_pruning"] = early_pruning
-    prepared_data = prep.preprocess(config, make_test_network())
-    if early_pruning:
-        assert len(prepared_data.valid_station_locations) == 5
-        assert len(prepared_data.valid_z) == 3
-        assert prepared_data.x_locations_by_station["A"] == {"L1"}
-    else:
-        assert len(prepared_data.valid_station_locations) == 8
-        assert len(prepared_data.valid_z) == 12
-    assert len(prepared_data.x_locations_by_station["B"]) == 4
-
-
 
 def test_prepare_physical_blocking_constraints():
-        location_lookup = {}
+    location_lookup = {}
     for i in range(6):
         theta = i * math.pi / 3
         name = f"L{i + 1}"

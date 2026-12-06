@@ -97,6 +97,19 @@ def add_physical_blocking_constraints(model, prepared_data):
 
     model.blocking_location = pyo.Constraint( model.BLOCKING_INDEX,rule=blocking_location_rule)
 
+def add_individual_blocking_constraints(model, prepared_data):
+    blocking_indices = [
+        (l1, l2, blocker)
+        for l1, l2 in prepared_data.blocking_constraints
+        for blocker in prepared_data.blocking_locations[(l1, l2)]
+    ]
+    model.BLOCKING_INDEX = pyo.Set(dimen=3, initialize=blocking_indices)
+    
+    def blocking_location_rule(model, location1, location2, blocker):
+        return (model.y[blocker] + model.w[location1, location2] <= 1)
+
+    model.blocking_location = pyo.Constraint(model.BLOCKING_INDEX, rule=blocking_location_rule)
+
 def add_optional_constraints(model, prepared_data, config):
     use_blocking = config.constraints["same_ring_blocking"]
     blocking_by_link = (use_blocking and config.constraints.get("blocking_by_physical_link", False))
@@ -105,11 +118,14 @@ def add_optional_constraints(model, prepared_data, config):
     # Shared physical-link components
     if use_crossings or blocking_by_link:
         add_physical_link_components(model, prepared_data)
-
+    
     # Blocking constraints
     if use_blocking:
         if blocking_by_link:
-            add_physical_blocking_constraints(model, prepared_data)
+            if config.constraints.get("individual_blocking_constraints", False):
+                add_individual_blocking_constraints(model, prepared_data)
+            else:
+                add_physical_blocking_constraints(model, prepared_data)
         else:
             add_blocking_constraints(model, prepared_data)
 
