@@ -155,3 +155,44 @@ def test_prepare_physical_blocking_constraints():
     assert blockers == {("L1", "L3"): {"L2"}}
     assert indices == [("L1", "L3")]
 
+def test_prune_unsupported_assignments():
+    edges = [("A", "B"), ("B", "C")]
+
+    valid_x = [
+        ("A", "L1"),
+        ("B", "L2"),
+        ("B", "L3"),
+        ("C", "L3"),
+        ("C", "L4")
+    ]
+
+    valid_z = [
+        ("A", "B", "L1", "L2"),
+        ("B", "C", "L2", "L3"),
+        ("B", "C", "L3", "L4")
+    ]
+
+    actual_x, actual_z = (prep.prune_unsupported_assignments(valid_x, valid_z, edges))
+    expected_x = [
+        ("A", "L1"),
+        ("B", "L2"),
+        ("C", "L3")
+    ]
+    expected_z = [
+        ("A", "B", "L1", "L2"),
+        ("B", "C", "L2", "L3")
+    ]
+
+    assert actual_x == expected_x
+    assert actual_z == expected_z
+
+def test_prune_unsupported_infeasible():
+    edges = [("A", "B")]
+    valid_x = [
+        ("A", "L1"),
+        ("B", "L2")
+    ]
+    valid_z = []
+
+    with pytest.raises(ValueError):
+        prep.prune_unsupported_assignments(valid_x, valid_z, edges )

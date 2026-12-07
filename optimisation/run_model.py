@@ -4,6 +4,7 @@ import preprocessing as prep
 import outputs 
 import model as mdl
 import solver as slv
+from time import perf_counter
 
 from pathlib import Path
 
@@ -19,13 +20,22 @@ def main():
 
     #an adjacent pair of stations may be at most X nominal station spacings apart
     maximum_distance_apart = ( config.geometry["max_distance_multiplier"] * network_data.target_spacing)
-    if config.output["write_location_json"]:outputs.print_potential_locations(PROJECT_ROOT /config.filepaths["Potential_stations_json_path"], network_data.locations,maximum_distance_apart)
-    prepared_data=prep.preprocess(config, network_data)
+    if config.output["write_location_json"]:
+        outputs.print_potential_locations(PROJECT_ROOT /config.filepaths["Potential_stations_json_path"], network_data.locations,maximum_distance_apart)
+    #prepared_data=prep.preprocess(config, network_data)
+    # Preprocess
+    start_time = perf_counter()
+    prepared_data = prep.preprocess(config, network_data)
+    print(f"Preprocessing time: " f"{perf_counter() - start_time:.3f}s")
+    outputs.print_preprocessing_diagnostics(prepared_data)    
     
-    # Build model
+    # Build model    
+    start_time = perf_counter()
     placement_model = mdl.build_model(prepared_data, config)
+    print(f"Model construction time: " f"{perf_counter() - start_time:.3f}s")
     print("NVARS:", placement_model.nvariables())
     print("NCONSTRAINTS:", placement_model.nconstraints())
+
     # Optional model export
     if config.output["write_mps"]:
         outputs.output_mps(placement_model, PROJECT_ROOT / config.filepaths["MPS_path"])

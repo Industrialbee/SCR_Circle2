@@ -110,32 +110,49 @@ def add_individual_blocking_constraints(model, prepared_data):
 
     model.blocking_location = pyo.Constraint(model.BLOCKING_INDEX, rule=blocking_location_rule)
 
+def add_physical_link_endpoint_constraints(model):
+    def physical_link_start_rule(model, location1, location2):
+        return (model.w[location1, location2] <= model.y[location1])
+
+    def physical_link_end_rule(model, location1, location2):
+        return (model.w[location1, location2] <= model.y[location2])
+
+    model.physical_link_start = pyo.Constraint(model.PHYSICAL_LINKS, rule=physical_link_start_rule )
+    model.physical_link_end = pyo.Constraint(model.PHYSICAL_LINKS, rule=physical_link_end_rule)
+
 def add_optional_constraints(model, prepared_data, config):
     use_blocking = config.constraints["same_ring_blocking"]
     blocking_by_link = (use_blocking and config.constraints.get("blocking_by_physical_link", False))
     use_crossings = config.constraints["crossing_generation"]
+    use_endpoint_inequalities = config.constraints.get("physical_link_endpoint_inequalities", False)
 
     # Shared physical-link components
-    if use_crossings or blocking_by_link:
+    if (use_crossings or blocking_by_link or use_endpoint_inequalities):
         add_physical_link_components(model, prepared_data)
-    
+
     # Blocking constraints
     if use_blocking:
         if blocking_by_link:
-            if config.constraints.get("individual_blocking_constraints", False):
+            if config.constraints.get("individual_blocking_constraints",False):
                 add_individual_blocking_constraints(model, prepared_data)
             else:
                 add_physical_blocking_constraints(model, prepared_data)
         else:
             add_blocking_constraints(model, prepared_data)
-
-    # Key station constraint
+    
+    # Key station restriction
     if config.constraints["key_station_symmetry"]:
         add_key_station_constraint(model, prepared_data)
-
+    
+    # Physical-link endpoint inequalities
+    
+    if use_endpoint_inequalities:
+            add_physical_link_endpoint_constraints(model)
+    
     # Crossing constraint generation
+    
     if use_crossings:
-        model.crossing_links = pyo.ConstraintList()
+            model.crossing_links = pyo.ConstraintList()
 
 def add_objective(model, prepared_data):
     #Real objective - minimise distance between the chosen location of A and the chosen location of B    

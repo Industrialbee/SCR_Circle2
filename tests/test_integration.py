@@ -188,3 +188,64 @@ def test_physical_blocking_without_crossings():
     assert hasattr(placement_model, "w")
     assert hasattr(placement_model, "blocking_location")
     assert not hasattr(placement_model, "crossing_links")
+
+@pytest.mark.parametrize("use_iterative_pruning, expected_x",[(False, 5), (True, 4)])
+
+def test_iterative_eligibility_pruning(use_iterative_pruning, expected_x):
+    config = make_test_config(enabled=True)
+    config.preprocessing["early_key_station_pruning"] = True
+    config.preprocessing["iterative_eligibility_pruning"] = use_iterative_pruning
+    prepared_data = prep.preprocess(config, make_test_network())
+
+    assert len(prepared_data.valid_station_locations) == expected_x
+    assert len(prepared_data.valid_z) == 3
+    assert prepared_data.x_locations_by_station["A"] == {"L1"}
+
+    if use_iterative_pruning:
+        assert prepared_data.x_locations_by_station["B"] == {"L2", "L3", "L4"}
+
+import pyomo.environ as pyo
+
+from types import SimpleNamespace
+
+
+def test_individual_blocking_constraints():
+    placement_model = pyo.ConcreteModel()
+    placement_model.y = pyo.Var(["L2", "L3"], bounds=(0, 1))
+    placement_model.w = pyo.Var([("L1", "L4")], bounds=(0, 1))
+    prepared_data = SimpleNamespace(blocking_constraints=[("L1", "L4")], blocking_locations={("L1", "L4"): {"L2", "L3"}})
+
+    mdl.add_individual_blocking_constraints(placement_model, prepared_data)
+    assert len(placement_model.blocking_location ) == 2
+
+    # Test a fractional assignment:
+    # aggregated blocker constraint would permit it,
+    # individual blocker constraint must reject it.
+    placement_model.w["L1", "L4"].set_value(0.5)
+    placement_model.y["L2"].set_value(1.0)
+    placement_model.y["L3"].set_value(0.0)
+    constraint = placement_model.blocking_location["L1", "L4", "L2"]
+
+    assert pyo.value(constraint.body) == pytest.approx(1.5)
+    assert pyo.value(constraint.upper) == pytest.approx(1.0)
+    assert pyo.value(constraint.body) > pyo.value(constraint.upper)
+
+@pytest.mark.parametrize("enabled", [True, False])
+def test_physical_link_endpoint_constraints(enabled):
+    config = make_test_config(enabled=False)
+    config.constraints["physical_link_endpoint_inequalities"] = enabled
+    prepared_data = prep.preprocess(config, make_test_network())
+    placement_model = mdl.build_model(prepared_data, config)
+    
+    assert hasattr(placement_model, "physical_link_start") == enabled
+    assert hasattr(placement_model, "physical_link_end") == enabled
+    assert hasattr(placement_model, "w") == enabled
+    assert not hasattr(placement_model, "crossing_links")
+    
+    if enabled:
+        assert len(placement_model.physical_link_start) == 6
+        assert len(placement_model.physical_link_end) == 6
+        assert placement_model.nvariables() == 30
+        assert placement_model.nconstraints() == 32
+
+

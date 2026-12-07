@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+
 def output_assignments(assignments, assignment_path):
     assignment_path = Path(assignment_path)
     assignment_path.parent.mkdir(parents=True, exist_ok=True)
@@ -44,3 +45,8 @@ def print_solve_summary(solve_data):
         if solution.crossings:
             print("Diagnostic layout only: crossings remain.")
 
+def print_preprocessing_diagnostics(prepared_data):
+    print("Valid x indices:", len(prepared_data.valid_station_locations))
+    print("Valid z indices:", len(prepared_data.valid_z))
+    print("Physical links:", len(prepared_data.physical_links))
+    print("Blocking groups:", len(prepared_data.blocking_locations))

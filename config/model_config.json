@@ -18,16 +18,16 @@
     "degree_feasibility": true,
     "common_neighbour": true,
     "combined_neighbour_capacity": true,
-    "early_key_station_pruning": true,
+    "early_key_station_pruning": true,    
     "iterative_eligibility_pruning": true
 },
 
 "constraints": {
     "same_ring_blocking": true,
-    "blocking_by_physical_link": true,
+    "blocking_by_physical_link": true,    
     "individual_blocking_constraints": true,
     "key_station_symmetry": true,
-    "crossing_generation": true,
+    "crossing_generation": true,    
     "physical_link_endpoint_inequalities": true
 },
 
@@ -38,7 +38,7 @@
 
   "solver": {
     "name": "appsi_highs",
-    "time_limit": 240,
+    "time_limit": 480,
     "max_crossing_iterations": 1
   },
 

@@ -96,6 +96,63 @@ def get_valid_z_indices(edges, valid_location_pairs, x_locations_by_station, sta
             valid_z.append((station1, station2, location1, location2))
     return valid_z
 
+def prune_unsupported_assignments(valid_station_locations, valid_z, edges):
+    iteration = 0
+    while True:
+        iteration += 1
+        # 1. Identify locations supported by each edge
+        start_support = {edge: set() for edge in edges}
+        end_support = {edge: set() for edge in edges}
+        for s1, s2, l1, l2 in valid_z:
+            start_support[(s1, s2)].add(l1)
+            end_support[(s1, s2)].add(l2)
+        
+        # 2. Construct current station domains
+        eligible_locations = {}
+        for station, location in valid_station_locations:
+            eligible_locations.setdefault(station, set()).add(location)
+
+        # 3. Restrict each station's domain to locations
+        # supported by every incident edge
+        for s1, s2 in edges:
+            eligible_locations[s1].intersection_update(start_support[(s1, s2)])
+            eligible_locations[s2].intersection_update(end_support[(s1, s2)])
+        
+        # 4. Remove unsupported x indices
+        new_valid_x = [
+            (station, location)
+            for station, location
+            in valid_station_locations
+            if location in eligible_locations[station]
+        ]
+
+        # 5. Remove unsupported z indices
+        new_valid_z = [
+            (s1, s2, l1, l2)
+            for s1, s2, l1, l2 in valid_z
+            if (l1 in eligible_locations[s1] and l2 in eligible_locations[s2])
+        ]
+
+        # 6. Measure reduction
+        removed_x = (len(valid_station_locations) - len(new_valid_x))
+        removed_z = (len(valid_z) - len(new_valid_z))
+        print(f"Eligibility pruning pass {iteration}: " f"{removed_x:,} x and " f"{removed_z:,} z indices removed")
+
+        # 7. Detect infeasibility early
+        for station, locations in eligible_locations.items():
+            if not locations:
+                raise ValueError("Eligibility pruning found no " f"supported locations for {station}"                )
+
+        # 8. Update the candidate sets
+        valid_station_locations = new_valid_x
+        valid_z = new_valid_z
+        
+        # 9. Stop when no further reductions are possible
+        if removed_x == 0 and removed_z == 0:
+            break
+
+    return valid_station_locations, valid_z
+
 def build_location_graph(potential_locations, geometry_config):
     locations = potential_locations["Locations"]
     location_lookup = {row["Location"]: row for row in locations}
@@ -233,19 +290,39 @@ def preprocess(config, network_data):
 
 
     # 4. Generate z indices and lookups
-    valid_z =get_valid_z_indices(edges, valid_location_pairs, x_locations_by_station, station_neighbours, location_neighbours, use_common_neighbour = config.preprocessing["common_neighbour"], use_combined_neighbour_capacity = config.preprocessing["combined_neighbour_capacity"])
+    # 4a. Generate initial z indices
+    valid_z = get_valid_z_indices(
+        edges, valid_location_pairs, x_locations_by_station, station_neighbours, location_neighbours,
+        use_common_neighbour=config.preprocessing["common_neighbour"],
+        use_combined_neighbour_capacity=config.preprocessing["combined_neighbour_capacity"]
+    )
+    
+    # 4b. Iterative eligibility pruning
+    if config.preprocessing.get("iterative_eligibility_pruning", False):
+        initial_x_count = len(valid_station_locations)
+        initial_z_count = len(valid_z)
+        valid_station_locations, valid_z = (prune_unsupported_assignments(valid_station_locations,valid_z,edges))
+        print("Total unsupported x indices removed:", initial_x_count - len(valid_station_locations))
+        print("Total unsupported z indices removed:", initial_z_count - len(valid_z))
+
+        # Rebuild x lookups using the reduced domains
+        x_locations_by_station, x_stations_by_location = (build_x_lookups(stations, location_names, valid_station_locations))
+    
+    # 4c. Generate final z lookups
     z_outgoing, z_incoming = build_z_lookups(valid_z)
     z_start_indices, z_end_indices = (build_z_constraint_indices(edges, x_locations_by_station))
-    
+
     # 5. Prepare optional constraints
     use_blocking = config.constraints["same_ring_blocking"]
     blocking_by_link = (use_blocking and config.constraints.get("blocking_by_physical_link", False ))
     use_crossings = config.constraints["crossing_generation"]
-    
+       
     # Physical links required by either constraint family
     physical_links = set()
     z_by_physical_link = {}
-    if use_crossings or blocking_by_link:
+    use_endpoint_inequalities = config.constraints.get("physical_link_endpoint_inequalities", False)
+    
+    if (use_crossings or blocking_by_link or use_endpoint_inequalities):
         physical_links, z_by_physical_link = (build_physical_links(valid_z))
     
     # Prepare blocking constraints
