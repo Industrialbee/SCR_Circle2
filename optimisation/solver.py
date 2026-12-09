@@ -27,8 +27,8 @@ def create_solver(config):
     solver.options["time_limit"] = (config.solver["time_limit"])
     return solver
 
-def solve_once(solver, model):
-    results = solver.solve(model, tee=True, load_solutions=False)
+def solve_once(solver, model, warm_start=False):
+    results = solver.solve(model, tee=True, load_solutions=False, warmstart=warm_start)
     termination = str(results.solver.termination_condition)
     has_solution = len(results.solution) > 0
     if has_solution:
@@ -94,7 +94,7 @@ def solve_model(model, prepared_data, config):
     added_crossings = set()
     stop_reason = "iteration_limit"
     for iteration in range(1, max_iterations + 1):
-        has_solution, termination = solve_once(solver, model)
+        has_solution, termination = solve_once(solver, model, warm_start=(iteration > 1  and config.solver.get("warm_start", False)))
         if not has_solution:
             stop_reason = "no_incumbent"
             break

@@ -38,9 +38,10 @@
 
   "solver": {
     "name": "appsi_highs",
-    "time_limit": 480,
-    "max_crossing_iterations": 1
-  },
+    "time_limit": 90,
+    "max_crossing_iterations": 3,
+    "warm_start": true
+    },
 
   "output": {
     "write_station_json": true,
