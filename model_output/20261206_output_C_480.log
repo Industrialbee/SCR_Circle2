@@ -1,8 +1,8 @@
-From station pairs file:  /home/industrious-bee/pCloudDrive/Documents/Work & career documents/Medium/SCR_circle3/data_gather/station_pairs.json
+From station pairs file:  ../data_gather/station_pairs.json
 Station pairs loaded:  174
 Station edges loaded:  23
 Station names loaded:  14
-From potential locations file:  /home/industrious-bee/pCloudDrive/Documents/Work & career documents/Medium/SCR_circle3/potential_locations/potential_station_locations.json
+From potential locations file:  ../potential_locations/potential_station_locations.json
 No of potential locations loaded:  220
 Maximum distance between adjacent stations constraint:  30.0
 Key station: Airport Parkway
@@ -150,4 +150,4 @@ Terminal 1 -> R0002_S00001
 Terminal 2 -> R0001_S00000
 Terminal 3 -> R0001_S00001
 Water Newton -> R0003_S00002
-Station assignments saved to: /home/industrious-bee/pCloudDrive/Documents/Work & career documents/Medium/SCR_circle3/model_output/station_assignments_3.json
+Station assignments saved to: ../model_output/station_assignments_3.json
