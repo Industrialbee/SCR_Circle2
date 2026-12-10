@@ -48,5 +48,9 @@
     "write_location_json":true,
     "write_mps": false,
     "write_results": true
-  }
+  },
+
+  "objective": {
+   	"type": "radial_squared"
+}
 }

@@ -1,0 +1,153 @@
+From station pairs file:  ../data_gather/station_pairs.json
+Station pairs loaded:  174
+Station edges loaded:  23
+Station names loaded:  14
+From potential locations file:  ../potential_locations/potential_station_locations.json
+No of potential locations loaded:  220
+Maximum distance between adjacent stations constraint:  30.0
+Key station: Airport Parkway
+Reference locations: ['R0001_S00000', 'R0002_S00018', 'R0003_S00000', 'R0004_S00030', 'R0005_S00000', 'R0006_S00000', 'R0007_S00000']
+Key station x indices removed: 213
+Eligibility pruning pass 1: 1,183 x and 45,702 z indices removed
+Eligibility pruning pass 2: 545 x and 10,098 z indices removed
+Eligibility pruning pass 3: 45 x and 0 z indices removed
+Eligibility pruning pass 4: 0 x and 0 z indices removed
+Total unsupported x indices removed: 1773
+Total unsupported z indices removed: 55800
+Blocking locations: 252
+Blocking constraints: 252
+Preprocessing time: 0.639s
+Valid x indices: 1094
+Valid z indices: 23944
+Physical links: 1479
+Blocking groups: 252
+Model construction time: 0.333s
+NVARS: 26737
+NCONSTRAINTS: 5281
+Running HiGHS 1.15.1 (git hash: 04024d7): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+MIP has 5281 rows; 26737 cols; 79674 nonzeros; 1094 integer variables (1094 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+01, 3e+01]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+4971 rows, 26374 cols, 78747 nonzeros 0s
+4677 rows, 25524 cols, 77138 nonzeros 1s
+Presolve reductions: rows 4677(-604); columns 25524(-1213); nonzeros 77138(-2536) 
+
+Solving MIP model with:
+   4677 rows
+   25524 cols (1025 binary, 0 integer, 53 implied int., 24446 continuous, 0 domain fixed)
+   77138 nonzeros
+   Thread count 2 (of 4 threads). Using 1 max workers. Parallel search off
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ J       0       0         0   0.00%   -inf            442.7096228        Large        0      0      0         0     1.8s
+ R       0       0         0   0.00%   228.8414439     430.9271356       46.90%        0      0      0     11507     7.1s
+         0       0         0   0.00%   231.8711256     430.9271356       46.19%      137     26      0     17190    12.9s
+         0       0         0   0.00%   233.4936785     430.9271356       45.82%      267     46      0     24323    19.1s
+         0       0         0   0.00%   234.6170675     430.9271356       45.56%      394     60      0     32252    25.3s
+         0       0         0   0.00%   235.6275557     430.9271356       45.32%      601     83      0     40943    32.3s
+         0       0         0   0.00%   237.0665066     430.9271356       44.99%      925    149      0     46744    38.2s
+         0       0         0   0.00%   237.4753145     430.9271356       44.89%     1504    199      0     51154    43.3s
+         0       0         0   0.00%   237.6929296     430.9271356       44.84%     2532    241      0     55060    48.7s
+         0       0         0   0.00%   237.8031244     430.9271356       44.82%     3655    264      0     58619    53.9s
+         0       0         0   0.00%   237.8892016     430.9271356       44.80%     4708    312      0     62361    59.5s
+         0       0         0   0.00%   237.958561      430.9271356       44.78%     5917    366      0     65819    65.2s
+ L       0       0         0   0.00%   237.9895885     289.879236        17.90%     6622    389      0     68412    97.4s
+
+0.3% inactive integer columns, restarting
+Model after restart has 4662 rows, 25331 cols (1021 bin., 0 int., 53 impl., 24257 cont., 0 dom.fix.), and 76565 nonzeros
+
+         0       0         0   0.00%   237.9950255     289.879236        17.90%      259      0      0    176938   101.9s
+         0       0         0   0.00%   237.9950255     289.879236        17.90%      259    255      2    187051   109.9s
+         0       0         0   0.00%   238.0144704     289.879236        17.89%     1011    295      2    188753   115.0s
+         0       0         0   0.00%   238.0532333     289.879236        17.88%     2515    369      2    192241   121.1s
+        12       0         1   0.05%   238.0672822     289.879236        17.87%     3351    286     41    369728   273.6s
+        20       0         5   0.12%   238.0672822     289.879236        17.87%     3358    286    279    376645   280.2s
+        24       0         8   0.20%   238.0672822     289.879236        17.87%     3374    286    588    381995   285.9s
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+        26       0         9   0.29%   238.0672822     289.879236        17.87%     3385    286    717    391297   294.0s
+        29       0        10   0.32%   238.0672822     289.879236        17.87%     3390    286    793    398101   299.9s
+        33       0        12   0.35%   238.0672822     289.879236        17.87%     3402    286    892    408391   309.0s
+        36       9        13   0.38%   238.0672822     289.879236        17.87%     3414    286   1025    416623   316.2s
+ L      36       8        13   0.38%   238.0672822     288.0506344       17.35%     5974    459   1025    431131   362.7s
+        41       8        14   3.50%   238.0672822     288.0506344       17.35%     5977    459   1061    471099   392.0s
+        46       8        15   3.70%   238.0672822     288.0506344       17.35%     5981    459   1074    478038   397.4s
+        51       8        18   3.89%   238.0672822     288.0506344       17.35%     5989    459   1208    483501   402.5s
+        53       8        19   4.09%   238.0672822     288.0506344       17.35%     5994    459   1252    489904   407.7s
+        59       8        22   5.26%   238.0672822     288.0506344       17.35%     6005    459   1322    504076   418.6s
+        63       9        24   5.65%   238.0672822     288.0506344       17.35%     6012    459   1376    516491   428.5s
+        73      10        28   6.63%   238.0672822     288.0506344       17.35%     6019    459   1442    544974   451.4s
+        82      15        32   8.19%   238.1988484     288.0506344       17.31%     6023    459   1481    610658   458.0s
+        84      16        33   8.19%   238.1988484     288.0506344       17.31%     6989    510   1481    633606   480.0s
+        84      16        33   8.19%   238.1988484     288.0506344       17.31%     6989    510   1481    633606   480.0s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      288.050634412
+  Dual bound        238.198848428
+  Gap               17.31% (tolerance: 0.01%)
+  P-D integral      113.692892345
+  Solution status   feasible
+                    288.050634412 (objective)
+                    0 (bound viol.)
+                    3.44169137634e-15 (int. viol.)
+                    0 (row viol.)
+  Timing            480.01
+                    6.40 (Presolve)
+                        MIP    time [calls] = 1.47 [1]
+                        subMIP time [calls] = 4.93 [7]
+                    473.60 (Solve)
+                        MIP    time [calls] = 435.58 [1]
+                        subMIP time [calls] = 38.02 [6]
+                    0.00 (Postsolve)
+                        MIP    time [calls] = 0.00 [1]
+                        subMIP time [calls] = 0.00 [7]
+  Max sub-MIP depth 8
+  Nodes             84
+  Repair LPs        0
+  LP iterations     633606
+                    222429 (strong br.)
+                    84022 (separation)
+                    165589 (heuristics)
+WARNING: Loading a SolverResults object with an 'aborted' status, but
+containing a solution
+Iteration: 1, objective: 288.05, termination: maxTimeLimit
+Detected crossings: 5
+Iterations: 1
+Termination: maxTimeLimit
+Stop reason: iteration_limit
+Crossing constraints added: 0
+Best iteration: 1
+Best objective: 288.05063441217635
+Best incumbent termination: maxTimeLimit
+Detected crossings: 5
+Diagnostic layout only: crossings remain.
+Airport Central -> R0002_S00000
+Airport Parkway -> R0003_S00000
+Berrily -> R0001_S00012
+Elsemere Junction -> R0003_S00024
+Hampton Hargate -> R0004_S00030
+Leighton Stepford Road -> R0003_S00001
+Morganstown -> R0002_S00018
+St Helens Bridge -> R0002_S00017
+Stepford Central -> R0003_S00023
+Stepford East -> R0004_S00029
+Terminal 1 -> R0002_S00001
+Terminal 2 -> R0001_S00000
+Terminal 3 -> R0001_S00001
+Water Newton -> R0003_S00002
+Station assignments saved to: ../model_output/station_assignments_3.json

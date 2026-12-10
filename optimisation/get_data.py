@@ -19,6 +19,7 @@ class ConfigData:
     symmetry:dict
     solver:dict
     output:dict
+    objective:dict
 
 def load_json(path):
     with open(path, "r", encoding="utf-8") as f:
@@ -45,7 +46,7 @@ def build_network_data(station_pairs_path, locations_path, operator=""):
 
 def load_config(path):
     config=load_json(path)
-    return ConfigData(operator=config["operator"],  geometry=config["geometry"], filepaths=config["filepaths"], constraints=config["constraints"], preprocessing=config["preprocessing"], symmetry=config["symmetry"], solver=config["solver"],output=config["output"])
+    return ConfigData(operator=config["operator"],  geometry=config["geometry"], filepaths=config["filepaths"], constraints=config["constraints"], preprocessing=config["preprocessing"], symmetry=config["symmetry"], solver=config["solver"],output=config["output"], objective=config["objective"])
     
 
 

@@ -154,22 +154,27 @@ def add_optional_constraints(model, prepared_data, config):
     if use_crossings:
             model.crossing_links = pyo.ConstraintList()
 
-def add_objective(model, prepared_data):
+def add_objective(model, prepared_data, config):
     #Real objective - minimise distance between the chosen location of A and the chosen location of B    
-    model.objective = pyo.Objective(
-        expr=sum(
-            prepared_data.location_pair_distances[(location1, location2)]
-            * model.z[station1, station2, location1, location2]
-            for station1, station2, location1, location2 in model.Z_INDEX
-        ),
-        sense=pyo.minimize
-    )
-
+    #objective_type = config.get("objective", {}).get("type", "distance")
+    print(config.objective)
+    objective_type = config.objective["type"]
+    distance_expr = sum(prepared_data.location_pair_distances[(l1, l2)]* model.z[s1, s2, l1, l2] for s1, s2, l1, l2 in model.Z_INDEX)
+    radial_expr = sum(prepared_data.location_lookup[location]["Radius"] ** 2* model.y[location]for location in model.LOCATIONS)
+    if objective_type == "distance":
+        objective_expr = distance_expr
+    elif objective_type == "radial_squared":
+        objective_expr = radial_expr
+    else:
+        raise ValueError(f"Unknown objective: {objective_type}")
+    model.objective = pyo.Objective(expr=objective_expr, sense=pyo.minimize)
+    
 def build_model(prepared_data, config):
     model = pyo.ConcreteModel(name="Station placement")
     add_sets(model, prepared_data)
     add_variables(model)
     add_core_constraints(model, prepared_data)
     add_optional_constraints(model, prepared_data, config)
-    add_objective(model, prepared_data)
+    add_objective(model, prepared_data,config)
+
     return model

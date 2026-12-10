@@ -6,6 +6,8 @@ from get_data import ConfigData, NetworkData
 import model as mdl
 import math
 import solver as slv
+import pyomo.environ as pyo
+from types import SimpleNamespace
 
 def make_test_config(enabled=True):
     return ConfigData(
@@ -16,7 +18,8 @@ def make_test_config(enabled=True):
         constraints={"same_ring_blocking": enabled, "key_station_symmetry": enabled, "crossing_generation": enabled},
         symmetry={"key_station_mode": "manual", "key_station": "A"},
         solver={},
-        output={}
+        output={},
+        objective={"type": "distance"}
     )
 
 def make_test_network():
@@ -143,7 +146,7 @@ def test_model_optional_components(enabled):
     assert hasattr(placement_model, "w") == enabled
 
 def test_solve_small_network():
-    config = make_test_config(enabled=True)
+    config = make_test_config(enabled=True)    
     config.solver.update({
         "name": "appsi_highs",
         "time_limit": 10,
@@ -204,11 +207,6 @@ def test_iterative_eligibility_pruning(use_iterative_pruning, expected_x):
     if use_iterative_pruning:
         assert prepared_data.x_locations_by_station["B"] == {"L2", "L3", "L4"}
 
-import pyomo.environ as pyo
-
-from types import SimpleNamespace
-
-
 def test_individual_blocking_constraints():
     placement_model = pyo.ConcreteModel()
     placement_model.y = pyo.Var(["L2", "L3"], bounds=(0, 1))
@@ -233,6 +231,7 @@ def test_individual_blocking_constraints():
 @pytest.mark.parametrize("enabled", [True, False])
 def test_physical_link_endpoint_constraints(enabled):
     config = make_test_config(enabled=False)
+    config.objective.update({"type":"radial_squared"})    
     config.constraints["physical_link_endpoint_inequalities"] = enabled
     prepared_data = prep.preprocess(config, make_test_network())
     placement_model = mdl.build_model(prepared_data, config)

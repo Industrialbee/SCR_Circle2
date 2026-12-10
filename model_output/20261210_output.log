@@ -1,0 +1,247 @@
+From station pairs file:  /home/industrious-bee/pCloudDrive/Documents/Work & career documents/Medium/SCR_circle3/data_gather/station_pairs.json
+Station pairs loaded:  174
+Station edges loaded:  23
+Station names loaded:  14
+From potential locations file:  /home/industrious-bee/pCloudDrive/Documents/Work & career documents/Medium/SCR_circle3/potential_locations/potential_station_locations.json
+No of potential locations loaded:  220
+Maximum distance between adjacent stations constraint:  30.0
+Key station: Airport Parkway
+Reference locations: ['R0001_S00000', 'R0002_S00018', 'R0003_S00000', 'R0004_S00030', 'R0005_S00000', 'R0006_S00000', 'R0007_S00000']
+Key station x indices removed: 213
+Eligibility pruning pass 1: 1,183 x and 45,702 z indices removed
+Eligibility pruning pass 2: 545 x and 10,098 z indices removed
+Eligibility pruning pass 3: 45 x and 0 z indices removed
+Eligibility pruning pass 4: 0 x and 0 z indices removed
+Total unsupported x indices removed: 1773
+Total unsupported z indices removed: 55800
+Blocking locations: 252
+Blocking constraints: 252
+Preprocessing time: 0.649s
+Valid x indices: 1094
+Valid z indices: 23944
+Physical links: 1479
+Blocking groups: 252
+{'type': 'radial_squared'}
+Model construction time: 0.338s
+NVARS: 26737
+NCONSTRAINTS: 8239
+Running HiGHS 1.15.1 (git hash: 04024d7): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+MIP has 8239 rows; 26737 cols; 85590 nonzeros; 1094 integer variables (1094 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [4e+02, 6e+03]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+7907 rows, 26374 cols, 84619 nonzeros 0s
+7114 rows, 25015 cols, 83895 nonzeros 2s
+Presolve reductions: rows 7114(-1125); columns 25015(-1722); nonzeros 83895(-1695) 
+
+Solving MIP model with:
+   7114 rows
+   25015 cols (1024 binary, 0 integer, 111 implied int., 23880 continuous, 0 domain fixed)
+   83895 nonzeros
+   Thread count 2 (of 4 threads). Using 1 max workers. Parallel search off
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ J       0       0         0   0.00%   -inf            31900              Large        0      0      0         0     3.0s
+ R       0       0         0   0.00%   7669.444444     18500             58.54%        0      0      0    154981    83.1s
+         0       0         0   0.00%   7697.222222     18500             58.39%       62      5      0    160083    88.3s
+         0       0         0   0.00%   7697.222222     18500             58.39%      102     15      0    161488    90.0s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      18500
+  Dual bound        7697.22222222
+  Gap               58.39% (tolerance: 0.01%)
+  P-D integral      84.0036238244
+  Solution status   feasible
+                    18500 (objective)
+                    0 (bound viol.)
+                    9.97646409928e-13 (int. viol.)
+                    0 (row viol.)
+  Timing            90.00
+                    2.72 (Presolve)
+                    87.28 (Solve)
+                    0.00 (Postsolve)
+  Max sub-MIP depth 0
+  Nodes             0
+  Repair LPs        0
+  LP iterations     161488
+                    0 (strong br.)
+                    6507 (separation)
+                    0 (heuristics)
+WARNING: Loading a SolverResults object with an 'aborted' status, but
+containing a solution
+Iteration: 1, objective: 18500.00, termination: maxTimeLimit
+Detected crossings: 16
+New crossing constraints: 16
+MIP has 8255 rows; 26737 cols; 85622 nonzeros; 1094 integer variables (1094 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [4e+02, 6e+03]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Assessing feasibility of MIP using primal feasibility and integrality tolerance of       1e-06
+WARNING: Row   8239 has         infeasibility of           1 from [lower, value, upper] = [           -inf;               2;               1]
+Solution has               num          max          sum
+Col     infeasibilities      0            0            0
+Integer infeasibilities      0    9.976e-13    1.554e-11
+Row     infeasibilities     16            1           16
+Row     residuals            0            0            0
+Attempting to find feasible solution by solving LP for user-supplied values of discrete variables
+Presolve reductions: rows 0(-8255); columns 0(-26737); nonzeros 0(-85622) - Timeout
+Model status        : Time limit reached
+Objective value     :  0.0000000000e+00
+HiGHS run time      :         90.08
+Presolving model
+7923 rows, 26374 cols, 84651 nonzeros 0s
+7130 rows, 25015 cols, 83927 nonzeros 2s
+Presolve reductions: rows 7130(-1125); columns 25015(-1722); nonzeros 83927(-1695) 
+
+Solving MIP model with:
+   7130 rows
+   25015 cols (1024 binary, 0 integer, 111 implied int., 23880 continuous, 0 domain fixed)
+   83927 nonzeros
+   Thread count 2 (of 4 threads). Using 1 max workers. Parallel search off
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ J       0       0         0   0.00%   -inf            31900              Large        0      0      0         0     2.9s
+         0       0         0   0.00%   7669.444444     31900             75.96%        0      0     37    122571    67.3s
+         0       0         0   0.00%   7737.931034     31900             75.74%       57      5     37    140791    81.5s
+         0       0         0   0.00%   7739.233846     31900             75.74%      166     23     37    150395    90.0s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      31900
+  Dual bound        7739.23384551
+  Gap               75.74% (tolerance: 0.01%)
+  P-D integral      81.5742513207
+  Solution status   feasible
+                    31900 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            90.00
+                    2.61 (Presolve)
+                    87.39 (Solve)
+                    0.00 (Postsolve)
+  Max sub-MIP depth 0
+  Nodes             0
+  Repair LPs        0
+  LP iterations     150395
+                    0 (strong br.)
+                    27824 (separation)
+                    0 (heuristics)
+WARNING: Loading a SolverResults object with an 'aborted' status, but
+containing a solution
+Iteration: 2, objective: 31900.00, termination: maxTimeLimit
+Detected crossings: 8
+New crossing constraints: 8
+MIP has 8263 rows; 26737 cols; 85638 nonzeros; 1094 integer variables (1094 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [4e+02, 6e+03]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Assessing feasibility of MIP using primal feasibility and integrality tolerance of       1e-06
+WARNING: Row   8255 has         infeasibility of           1 from [lower, value, upper] = [           -inf;               2;               1]
+Solution has               num          max          sum
+Col     infeasibilities      0            0            0
+Integer infeasibilities      0            0            0
+Row     infeasibilities      8            1            8
+Row     residuals            0            0            0
+Attempting to find feasible solution by solving LP for user-supplied values of discrete variables
+Presolve reductions: rows 0(-8263); columns 0(-26737); nonzeros 0(-85638) - Timeout
+Model status        : Time limit reached
+Objective value     :  0.0000000000e+00
+HiGHS run time      :        180.18
+Presolving model
+7931 rows, 26374 cols, 84667 nonzeros 0s
+7138 rows, 25015 cols, 83943 nonzeros 2s
+Presolve reductions: rows 7138(-1125); columns 25015(-1722); nonzeros 83943(-1695) 
+
+Solving MIP model with:
+   7138 rows
+   25015 cols (1024 binary, 0 integer, 111 implied int., 23880 continuous, 0 domain fixed)
+   83943 nonzeros
+   Thread count 2 (of 4 threads). Using 1 max workers. Parallel search off
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ J       0       0         0   0.00%   -inf            35900              Large        0      0      0         0     2.9s
+         0       0         0   0.00%   7669.444444     35900             78.64%        0      0     37    136239    72.9s
+         0       0         0   0.00%   7700.207684     35900             78.55%       42      7     37    146949    82.3s
+         0       0         0   0.00%   7700.207684     35900             78.55%       91     13     37    156454    90.0s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      35900
+  Dual bound        7700.20768432
+  Gap               78.55% (tolerance: 0.01%)
+  P-D integral      83.3655200054
+  Solution status   feasible
+                    35900 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            90.01
+                    2.63 (Presolve)
+                    87.37 (Solve)
+                    0.00 (Postsolve)
+  Max sub-MIP depth 0
+  Nodes             0
+  Repair LPs        0
+  LP iterations     156454
+                    0 (strong br.)
+                    20215 (separation)
+                    0 (heuristics)
+WARNING: Loading a SolverResults object with an 'aborted' status, but
+containing a solution
+Iteration: 3, objective: 35900.00, termination: maxTimeLimit
+Detected crossings: 12
+Iterations: 3
+Termination: maxTimeLimit
+Stop reason: iteration_limit
+Crossing constraints added: 24
+Best iteration: 2
+Best objective: 31900.0
+Best incumbent termination: maxTimeLimit
+Detected crossings: 8
+Diagnostic layout only: crossings remain.
+Airport Central -> R0004_S00002
+Airport Parkway -> R0003_S00000
+Berrily -> R0003_S00001
+Elsemere Junction -> R0004_S00000
+Hampton Hargate -> R0002_S00002
+Leighton Stepford Road -> R0002_S00000
+Morganstown -> R0005_S00000
+St Helens Bridge -> R0005_S00003
+Stepford Central -> R0006_S00004
+Stepford East -> R0004_S00001
+Terminal 1 -> R0003_S00002
+Terminal 2 -> R0004_S00004
+Terminal 3 -> R0003_S00003
+Water Newton -> R0003_S00004
+Station assignments saved to: /home/industrious-bee/pCloudDrive/Documents/Work & career documents/Medium/SCR_circle3/model_output/station_assignments_3.json

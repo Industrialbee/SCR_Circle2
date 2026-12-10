@@ -1,0 +1,114 @@
+[
+  {
+    "Station": "Airport Central",
+    "Location": "R0004_S00002",
+    "Ring": 4,
+    "Slot": 2,
+    "X": 43.717330807229104,
+    "Y": 24.26509812655405
+  },
+  {
+    "Station": "Airport Parkway",
+    "Location": "R0003_S00000",
+    "Ring": 3,
+    "Slot": 0,
+    "X": 40.0,
+    "Y": 0.0
+  },
+  {
+    "Station": "Berrily",
+    "Location": "R0003_S00001",
+    "Ring": 3,
+    "Slot": 1,
+    "X": 38.74332644514524,
+    "Y": 9.947595486594192
+  },
+  {
+    "Station": "Elsemere Junction",
+    "Location": "R0004_S00000",
+    "Ring": 4,
+    "Slot": 0,
+    "X": 49.74346616959476,
+    "Y": 5.058416099371608
+  },
+  {
+    "Station": "Hampton Hargate",
+    "Location": "R0002_S00002",
+    "Ring": 2,
+    "Slot": 2,
+    "X": 20.318447148772233,
+    "Y": 22.071717320193947
+  },
+  {
+    "Station": "Leighton Stepford Road",
+    "Location": "R0002_S00000",
+    "Ring": 2,
+    "Slot": 0,
+    "X": 29.59083910208167,
+    "Y": 4.937837708422017
+  },
+  {
+    "Station": "Morganstown",
+    "Location": "R0005_S00000",
+    "Ring": 5,
+    "Slot": 0,
+    "X": 60.0,
+    "Y": 0.0
+  },
+  {
+    "Station": "St Helens Bridge",
+    "Location": "R0005_S00003",
+    "Ring": 5,
+    "Slot": 3,
+    "X": 52.76842507238934,
+    "Y": 28.556843582224413
+  },
+  {
+    "Station": "Stepford Central",
+    "Location": "R0006_S00004",
+    "Ring": 6,
+    "Slot": 4,
+    "X": 56.03788686470523,
+    "Y": 41.94943665579428
+  },
+  {
+    "Station": "Stepford East",
+    "Location": "R0004_S00001",
+    "Ring": 4,
+    "Slot": 1,
+    "X": 47.70696282000244,
+    "Y": 14.968156148667896
+  },
+  {
+    "Station": "Terminal 1",
+    "Location": "R0003_S00002",
+    "Ring": 3,
+    "Slot": 2,
+    "X": 35.052267201754546,
+    "Y": 19.270146964068612
+  },
+  {
+    "Station": "Terminal 2",
+    "Location": "R0004_S00004",
+    "Ring": 4,
+    "Slot": 4,
+    "X": 30.605299127383145,
+    "Y": 39.538786846884925
+  },
+  {
+    "Station": "Terminal 3",
+    "Location": "R0003_S00003",
+    "Ring": 3,
+    "Slot": 3,
+    "X": 29.158745096856464,
+    "Y": 27.381884237147545
+  },
+  {
+    "Station": "Water Newton",
+    "Location": "R0003_S00004",
+    "Ring": 3,
+    "Slot": 4,
+    "X": 21.433071799159862,
+    "Y": 33.773117020080605
+  }
+]
