@@ -1,6 +1,10 @@
 import json
 from pathlib import Path
+from dataclasses import asdict
 
+def output_config(config):
+    print("Model configuration:")
+    print(json.dumps(asdict(config), indent=2))
 
 def output_assignments(assignments, assignment_path):
     assignment_path = Path(assignment_path)

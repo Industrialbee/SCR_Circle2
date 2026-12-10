@@ -13,6 +13,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 def main():
     #import config data
     config = get_data.load_config(PROJECT_ROOT / "config" / "model_config.json" )
+    outputs.output_config(config)
 
     #import data and construct stations / edges
     network_data=get_data.build_network_data(PROJECT_ROOT / config.filepaths["Station_pair_json_path"], PROJECT_ROOT /config.filepaths["Potential_stations_json_path"], operator=config.operator)
