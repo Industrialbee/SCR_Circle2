@@ -14,7 +14,7 @@ def make_test_config(enabled=True):
         operator="Test",
         geometry={"max_distance_multiplier": 2.0, "max_ring_difference": 1},
         filepaths={},
-        preprocessing={"degree_feasibility": enabled, "common_neighbour": enabled, "combined_neighbour_capacity": enabled},
+        preprocessing={"degree_feasibility": enabled, "common_neighbour": enabled, "combined_neighbour_capacity": enabled, "max_usable_ring": 4 },
         constraints={"same_ring_blocking": enabled, "key_station_symmetry": enabled, "crossing_generation": enabled},
         symmetry={"key_station_mode": "manual", "key_station": "A"},
         solver={},
@@ -246,5 +246,33 @@ def test_physical_link_endpoint_constraints(enabled):
         assert len(placement_model.physical_link_end) == 6
         assert placement_model.nvariables() == 30
         assert placement_model.nconstraints() == 32
+
+def test_add_soft_crossing_constraint():
+    placement_model = pyo.ConcreteModel()
+    links = [("L1", "L2"), ("L3", "L4")]
+    placement_model.w = pyo.Var(links, bounds=(0, 1))
+    placement_model.base_objective = pyo.Expression(expr=100.0)
+    placement_model.objective = pyo.Objective(expr=placement_model.base_objective)
+    placement_model.crossing_penalty = pyo.Param(initialize=20.0)
+    placement_model.crossing_links = (pyo.ConstraintList())
+    placement_model.crossing_indicators = (pyo.VarList(bounds=(0, 1)))
+    link_a, link_b = links
+    placement_model.w[link_a].set_value(1)
+    placement_model.w[link_b].set_value(1)
+    crossings = [(link_a, link_b)]
+    added_crossings = set()
+    count = slv.add_crossing_constraints(placement_model, crossings, added_crossings)
+    assert count == 1
+    assert len(placement_model.crossing_indicators) == 1
+    assert len(placement_model.crossing_links) == 1
+    assert pyo.value(placement_model.crossing_indicators[1]) == 1
+    assert pyo.value(placement_model.objective) == pytest.approx(120.0)
+    constraint = (placement_model.crossing_links[1])
+    assert pyo.value(constraint.body) <= pyo.value(constraint.upper) + 1e-8
+    
+    # Attempt to add the same crossing again
+    count = slv.add_crossing_constraints(placement_model, crossings, added_crossings)
+    assert count == 0
+    assert len(placement_model.crossing_indicators) == 1
 
 

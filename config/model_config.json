@@ -20,17 +20,19 @@
     "combined_neighbour_capacity": true,
     "early_key_station_pruning": true,    
     "iterative_eligibility_pruning": true,
-    "max_usable_ring": 4 
+    "max_usable_ring": 4,
+     "check_planarity": true
     },
 
 "constraints": {
     "same_ring_blocking": true,
-    "blocking_by_physical_link": true,    
+    "blocking_by_physical_link": true,
     "individual_blocking_constraints": true,
     "key_station_symmetry": true,
-    "crossing_generation": true,    
+    "crossing_generation": true,
+    "crossing_mode": "soft",
     "physical_link_endpoint_inequalities": true
-},
+  },
 
   "symmetry": {
     "key_station_mode": "degree",
@@ -40,8 +42,8 @@
   "solver": {
     "name": "appsi_highs",
     "time_limit": 150,
-    "max_crossing_iterations": 1,
-    "warm_start": true
+    "max_crossing_iterations": 5,
+    "warm_start": false
     },
 
   "output": {
@@ -52,6 +54,7 @@
   },
 
   "objective": {
-   	"type": "distance"
+    "type": "distance",
+    "crossing_penalty": 20.0
   }
 }

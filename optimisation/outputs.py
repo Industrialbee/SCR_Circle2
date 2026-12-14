@@ -48,9 +48,26 @@ def print_solve_summary(solve_data):
         print("Detected crossings:", len(solution.crossings))
         if solution.crossings:
             print("Diagnostic layout only: crossings remain.")
+    print("Best MILP objective:", solution.objective_value)
+    print("Best evaluated objective:", solution.evaluated_objective_value)
+    print("Total track distance:", solution.distance)
+    print("Squared radial distance:", solution.radial_squared)
 
 def print_preprocessing_diagnostics(prepared_data):
     print("Valid x indices:", len(prepared_data.valid_station_locations))
     print("Valid z indices:", len(prepared_data.valid_z))
     print("Physical links:", len(prepared_data.physical_links))
     print("Blocking groups:", len(prepared_data.blocking_locations))
+
+def print_planarity_results(is_planar, certificate):
+    print("Network planar:", is_planar)
+    if is_planar:
+        print("A planar embedding exists for the abstract station network.")
+    else:
+        print("A crossing-free planar embedding is impossible.")
+        print("Non-planar certificate stations: ", certificate.number_of_nodes())
+        print("Non-planar certificate edges: ", certificate.number_of_edges())
+        print("Non-planar subgraph:")
+        for station1, station2 in sorted(tuple(sorted(edge)) for edge in certificate.edges()):
+            print(f"  {station1} -- {station2}")
+

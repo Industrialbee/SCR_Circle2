@@ -139,36 +139,42 @@ def add_optional_constraints(model, prepared_data, config):
                 add_physical_blocking_constraints(model, prepared_data)
         else:
             add_blocking_constraints(model, prepared_data)
-    
     # Key station restriction
     if config.constraints["key_station_symmetry"]:
         add_key_station_constraint(model, prepared_data)
-    
     # Physical-link endpoint inequalities
-    
     if use_endpoint_inequalities:
             add_physical_link_endpoint_constraints(model)
-    
     # Crossing constraint generation
-    
     if use_crossings:
-            model.crossing_links = pyo.ConstraintList()
+        add_crossing_components(model, config)
 
 def add_objective(model, prepared_data, config):
-    #Real objective - minimise distance between the chosen location of A and the chosen location of B    
-    #objective_type = config.get("objective", {}).get("type", "distance")
-    print(config.objective)
     objective_type = config.objective["type"]
-    distance_expr = sum(prepared_data.location_pair_distances[(l1, l2)]* model.z[s1, s2, l1, l2] for s1, s2, l1, l2 in model.Z_INDEX)
-    radial_expr = sum(prepared_data.location_lookup[location]["Radius"] ** 2* model.y[location]for location in model.LOCATIONS)
+    model.distance = pyo.Expression(expr=sum(prepared_data.location_pair_distances[(l1, l2)] * model.z[s1, s2, l1, l2] for s1, s2, l1, l2 in model.Z_INDEX))
+    model.radial_squared = pyo.Expression(expr=sum(prepared_data.location_lookup[location]["Radius"] ** 2* model.y[location] for location in model.LOCATIONS))
     if objective_type == "distance":
-        objective_expr = distance_expr
+        base_expr = model.distance
     elif objective_type == "radial_squared":
-        objective_expr = radial_expr
+        base_expr = model.radial_squared
     else:
         raise ValueError(f"Unknown objective: {objective_type}")
-    model.objective = pyo.Objective(expr=objective_expr, sense=pyo.minimize)
-    
+    model.base_objective = pyo.Expression(expr=base_expr)
+    model.objective = pyo.Objective(expr=model.base_objective, sense=pyo.minimize)
+    if hasattr(model, "crossing_indicators"):
+        crossing_penalty = float(config.objective.get("crossing_penalty", 20.0))
+        if crossing_penalty <= 0:
+            raise ValueError("Crossing penalty must be positive")
+        model.crossing_penalty = pyo.Param(initialize=crossing_penalty)
+
+def add_crossing_components(model, config):
+    crossing_mode = config.constraints.get("crossing_mode", "hard")
+    if crossing_mode not in ("hard", "soft"):
+        raise ValueError(f"Unknown crossing mode: {crossing_mode}")
+    model.crossing_links = pyo.ConstraintList()
+    if crossing_mode == "soft":
+        model.crossing_indicators = pyo.VarList(bounds=(0, 1))
+
 def build_model(prepared_data, config):
     model = pyo.ConcreteModel(name="Station placement")
     add_sets(model, prepared_data)
