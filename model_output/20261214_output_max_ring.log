@@ -48,11 +48,11 @@ Model configuration:
     "type": "radial_squared"
   }
 }
-From station pairs file:  /home/industrious-bee/pCloudDrive/Documents/Work & career documents/Medium/SCR_Circle2/data_gather/station_pairs.json
+From station pairs file:  ../data_gather/station_pairs.json
 Station pairs loaded:  174
 Station edges loaded:  23
 Station names loaded:  14
-From potential locations file:  /home/industrious-bee/pCloudDrive/Documents/Work & career documents/Medium/SCR_Circle2/potential_locations/potential_station_locations.json
+From potential locations file:  ../potential_locations/potential_station_locations.json
 No of potential locations loaded:  220
 Maximum distance between adjacent stations constraint:  30.0
 len network_data.locations:  6

@@ -1,0 +1,192 @@
+Model configuration:
+{
+  "operator": "AirLink",
+  "geometry": {
+    "max_distance_multiplier": 3.0,
+    "max_ring_difference": 3
+  },
+  "filepaths": {
+    "Station_pair_json_path": "data_gather/station_pairs.json",
+    "Potential_stations_json_path": "potential_locations/potential_station_locations.json",
+    "MPS_path": "model_output/station_placement_v3.mps",
+    "Assignment_path": "model_output/station_assignments_3.json",
+    "Model_output": "model_output"
+  },
+  "preprocessing": {
+    "degree_feasibility": true,
+    "common_neighbour": true,
+    "combined_neighbour_capacity": true,
+    "early_key_station_pruning": true,
+    "iterative_eligibility_pruning": true,
+    "max_usable_ring": 4
+  },
+  "constraints": {
+    "same_ring_blocking": true,
+    "blocking_by_physical_link": true,
+    "individual_blocking_constraints": true,
+    "key_station_symmetry": true,
+    "crossing_generation": true,
+    "crossing_mode": "soft",
+    "physical_link_endpoint_inequalities": true
+  },
+  "symmetry": {
+    "key_station_mode": "degree",
+    "key_station": "Stepford Central"
+  },
+  "solver": {
+    "name": "appsi_highs",
+    "time_limit": 150,
+    "max_crossing_iterations": 1,
+    "warm_start": true
+  },
+  "output": {
+    "write_station_json": true,
+    "write_location_json": true,
+    "write_mps": false,
+    "write_results": true
+  },
+  "objective": {
+    "type": "distance",
+    "crossing_penalty": 20.0
+  }
+}
+From station pairs file:  ../data_gather/station_pairs.json
+Station pairs loaded:  174
+Station edges loaded:  23
+Station names loaded:  14
+From potential locations file:  ../potential_locations/potential_station_locations.json
+No of potential locations loaded:  220
+Maximum distance between adjacent stations constraint:  30.0
+Potential Locations within Max_Ring:  88
+Key station: Airport Parkway
+Reference locations: ['R0001_S00000', 'R0002_S00018', 'R0003_S00000', 'R0004_S00030']
+Key station x indices removed: 84
+Eligibility pruning pass 1: 406 x and 13,410 z indices removed
+Eligibility pruning pass 2: 110 x and 1,832 z indices removed
+Eligibility pruning pass 3: 1 x and 0 z indices removed
+Eligibility pruning pass 4: 0 x and 0 z indices removed
+Total unsupported x indices removed: 517
+Total unsupported z indices removed: 15242
+Blocking locations: 147
+Blocking constraints: 147
+Preprocessing time: 0.230s
+Valid x indices: 631
+Valid z indices: 12198
+Physical links: 719
+Blocking groups: 147
+Model construction time: 0.166s
+NVARS: 13636
+NCONSTRAINTS: 4334
+Running HiGHS 1.15.1 (git hash: 04024d7): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+MIP has 4334 rows; 13636 cols; 43839 nonzeros; 631 integer variables (631 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+01, 3e+01]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+4175 rows, 13446 cols, 43272 nonzeros 0s
+3788 rows, 12588 cols, 42340 nonzeros 2s
+Presolve reductions: rows 3788(-546); columns 12588(-1048); nonzeros 42340(-1499) 
+
+Solving MIP model with:
+   3788 rows
+   12588 cols (579 binary, 0 integer, 66 implied int., 11943 continuous, 0 domain fixed)
+   42340 nonzeros
+   Thread count 2 (of 4 threads). Using 1 max workers. Parallel search off
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ J       0       0         0   0.00%   -inf            431.2514084        Large        0      0      0         0     2.4s
+ R       0       0         0   0.00%   236.9938219     427.5818971       44.57%        0      0      0      6661     4.8s
+         0       0         0   0.00%   238.5361278     427.5818971       44.21%     1724     96     10     11680    10.1s
+         0       0         0   0.00%   238.9733456     427.5818971       44.11%     4692    147     10     15902    15.5s
+         0       0         0   0.00%   239.1902447     427.5818971       44.06%     6787    226     10     19475    20.5s
+         0       0         0   0.00%   239.3200461     427.5818971       44.03%     8088    304     10     23241    25.6s
+ L       0       0         0   0.00%   239.3395196     283.9382744       15.71%     8127    328     10     23984    35.8s
+
+Symmetry detection completed in 0.0s
+Found 1 generator(s)
+
+         5       0         1   6.25%   239.3395196     283.9382744       15.71%     7303    159     18    183810   101.5s
+        15       0         4   7.13%   239.3395196     283.9382744       15.71%     7310    159     98    193846   106.8s
+        25       0        10   7.42%   239.3395196     283.9382744       15.71%     7325    159    207    204440   112.5s
+        31       0        13   7.62%   239.3395196     283.9382744       15.71%     7348    159    341    215383   118.4s
+        39       0        16   7.91%   239.3395196     283.9382744       15.71%     7365    159    436    229591   125.8s
+        60       0        27   8.20%   239.3395196     283.9382744       15.71%     7383    159    611    238014   131.0s
+        71       0        33   8.54%   239.3395196     283.9382744       15.71%     7397    159    684    249272   137.1s
+        78       0        36   8.69%   239.3395196     283.9382744       15.71%     7414    159    790    261075   143.4s
+        86       0        41   8.98%   239.3395196     283.9382744       15.71%     7441    159    986    271962   149.4s
+        88       6        42   8.98%   239.3395196     283.9382744       15.71%     7441    159    986    273076   150.0s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      283.938274384
+  Dual bound        239.339519623
+  Gap               15.71% (tolerance: 0.01%)
+  P-D integral      33.9195853242
+  Solution status   feasible
+                    283.938274384 (objective)
+                    0 (bound viol.)
+                    6.66133814775e-15 (int. viol.)
+                    0 (row viol.)
+  Timing            150.02
+                    2.92 (Presolve)
+                        MIP    time [calls] = 2.24 [1]
+                        subMIP time [calls] = 0.68 [2]
+                    147.09 (Solve)
+                        MIP    time [calls] = 138.57 [1]
+                        subMIP time [calls] = 8.52 [2]
+                    0.00 (Postsolve)
+                        MIP    time [calls] = 0.00 [1]
+                        subMIP time [calls] = 0.00 [2]
+  Max sub-MIP depth 4
+  Nodes             88
+  Repair LPs        0
+  LP iterations     273076
+                    145060 (strong br.)
+                    17323 (separation)
+                    36442 (heuristics)
+WARNING: Loading a SolverResults object with an 'aborted' status, but
+containing a solution
+Iteration: 1, objective: 283.94, termination: maxTimeLimit
+Base objective: 283.9382743840637
+Total track distance: 283.9382743840637
+Squared radial distance: 15000.0
+Evaluated objective: 403.9382743840637
+Detected crossings: 6
+Iterations: 1
+Termination: maxTimeLimit
+Stop reason: iteration_limit
+Crossing constraints added: 0
+Best iteration: 1
+Best objective: 283.9382743840637
+Best incumbent termination: maxTimeLimit
+Detected crossings: 6
+Diagnostic layout only: crossings remain.
+Best MILP objective: 283.9382743840637
+Best evaluated objective: 403.9382743840637
+Total track distance: 283.9382743840637
+Squared radial distance: 15000.0
+Airport Central -> R0002_S00017
+Airport Parkway -> R0003_S00000
+Berrily -> R0001_S00001
+Elsemere Junction -> R0002_S00000
+Hampton Hargate -> R0004_S00030
+Leighton Stepford Road -> R0003_S00024
+Morganstown -> R0002_S00018
+St Helens Bridge -> R0001_S00000
+Stepford Central -> R0001_S00012
+Stepford East -> R0003_S00001
+Terminal 1 -> R0001_S00011
+Terminal 2 -> R0002_S00016
+Terminal 3 -> R0002_S00015
+Water Newton -> R0003_S00023
+Station assignments saved to: ../model_output/station_assignments_3.json

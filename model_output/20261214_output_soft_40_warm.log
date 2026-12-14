@@ -1,0 +1,557 @@
+Model configuration:
+{
+  "operator": "AirLink",
+  "geometry": {
+    "max_distance_multiplier": 3.0,
+    "max_ring_difference": 3
+  },
+  "filepaths": {
+    "Station_pair_json_path": "data_gather/station_pairs.json",
+    "Potential_stations_json_path": "potential_locations/potential_station_locations.json",
+    "MPS_path": "model_output/station_placement_v3.mps",
+    "Assignment_path": "model_output/station_assignments_3.json",
+    "Model_output": "model_output"
+  },
+  "preprocessing": {
+    "degree_feasibility": true,
+    "common_neighbour": true,
+    "combined_neighbour_capacity": true,
+    "early_key_station_pruning": true,
+    "iterative_eligibility_pruning": true,
+    "max_usable_ring": 4,
+    "check_planarity": true
+  },
+  "constraints": {
+    "same_ring_blocking": true,
+    "blocking_by_physical_link": true,
+    "individual_blocking_constraints": true,
+    "key_station_symmetry": true,
+    "crossing_generation": true,
+    "crossing_mode": "soft",
+    "physical_link_endpoint_inequalities": true
+  },
+  "symmetry": {
+    "key_station_mode": "degree",
+    "key_station": "Stepford Central"
+  },
+  "solver": {
+    "name": "appsi_highs",
+    "time_limit": 150,
+    "max_crossing_iterations": 5,
+    "warm_start": true
+  },
+  "output": {
+    "write_station_json": true,
+    "write_location_json": true,
+    "write_mps": false,
+    "write_results": true
+  },
+  "objective": {
+    "type": "distance",
+    "crossing_penalty": 40.0
+  }
+}
+From station pairs file:  ../data_gather/station_pairs.json
+Station pairs loaded:  174
+Station edges loaded:  23
+Station names loaded:  14
+From potential locations file:  ../potential_locations/potential_station_locations.json
+No of potential locations loaded:  220
+Maximum distance between adjacent stations constraint:  30.0
+Network planar: False
+A crossing-free planar embedding is impossible.
+Non-planar certificate stations:  8
+Non-planar certificate edges:  11
+Non-planar subgraph:
+  Airport Central -- Morganstown
+  Airport Central -- Stepford Central
+  Airport Parkway -- Berrily
+  Airport Parkway -- Morganstown
+  Airport Parkway -- Stepford East
+  Berrily -- St Helens Bridge
+  Elsemere Junction -- Morganstown
+  Elsemere Junction -- St Helens Bridge
+  Elsemere Junction -- Stepford East
+  St Helens Bridge -- Stepford Central
+  Stepford Central -- Stepford East
+Potential Locations within Max_Ring:  88
+Key station: Airport Parkway
+Reference locations: ['R0001_S00000', 'R0002_S00018', 'R0003_S00000', 'R0004_S00030']
+Key station x indices removed: 84
+Eligibility pruning pass 1: 406 x and 13,410 z indices removed
+Eligibility pruning pass 2: 110 x and 1,832 z indices removed
+Eligibility pruning pass 3: 1 x and 0 z indices removed
+Eligibility pruning pass 4: 0 x and 0 z indices removed
+Total unsupported x indices removed: 517
+Total unsupported z indices removed: 15242
+Blocking locations: 147
+Blocking constraints: 147
+Preprocessing time: 0.229s
+Valid x indices: 631
+Valid z indices: 12198
+Physical links: 719
+Blocking groups: 147
+Model construction time: 0.153s
+NVARS: 13636
+NCONSTRAINTS: 4334
+Running HiGHS 1.15.1 (git hash: 04024d7): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+MIP has 4334 rows; 13636 cols; 43839 nonzeros; 631 integer variables (631 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+01, 3e+01]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+4175 rows, 13446 cols, 43272 nonzeros 0s
+3788 rows, 12587 cols, 42335 nonzeros 2s
+Presolve reductions: rows 3788(-546); columns 12587(-1049); nonzeros 42335(-1504) 
+
+Solving MIP model with:
+   3788 rows
+   12587 cols (580 binary, 0 integer, 66 implied int., 11941 continuous, 0 domain fixed)
+   42335 nonzeros
+   Thread count 2 (of 4 threads). Using 1 max workers. Parallel search off
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ J       0       0         0   0.00%   -inf            459.5577258        Large        0      0      0         0     2.5s
+ R       0       0         0   0.00%   236.9938219     331.1547503       28.43%        0      0      0      6907     4.8s
+         0       0         0   0.00%   238.5466981     331.1547503       27.97%     1491     82    120     12687     9.9s
+         0       0         0   0.00%   238.958892      331.1547503       27.84%     4253    146    120     17326    15.0s
+         0       0         0   0.00%   239.1171611     331.1547503       27.79%     7145    225    120     20705    20.0s
+         0       0         0   0.00%   239.2932536     331.1547503       27.74%     8495    295    120     24523    25.2s
+ L       0       0         0   0.00%   239.3659535     289.4583052       17.31%     9347    327    120     26604    42.9s
+         4       0         1  12.50%   239.3659535     289.4583052       17.31%     8607    141    153    192949   108.5s
+        18       0         7  32.03%   239.3659535     289.4583052       17.31%     8624    141    297    202447   113.6s
+        31       0        15  43.75%   239.3659535     289.4583052       17.31%     8648    141    480    212312   118.7s
+        43       0        21  62.50%   239.3659535     289.4583052       17.31%     8664    141    564    225735   125.4s
+ B      43       0        21  62.50%   239.3659535     281.3601013       14.93%     8664    141    566    225735   129.5s
+        56       0        25  62.99%   239.3659535     281.3601013       14.93%     8692    141    761    244460   136.1s
+        68       1        31  63.16%   239.3659535     281.3601013       14.93%     8714    141    948    254179   141.6s
+        76       3        35  63.64%   239.3659535     281.3601013       14.93%     8741    141   1180    265546   148.0s
+        81       9        37  64.03%   239.3953569     281.3601013       14.91%     8743    141   1197    269189   150.0s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      281.360101313
+  Dual bound        239.395356915
+  Gap               14.91% (tolerance: 0.01%)
+  P-D integral      30.9148063256
+  Solution status   feasible
+                    281.360101313 (objective)
+                    0 (bound viol.)
+                    1.7763568394e-15 (int. viol.)
+                    0 (row viol.)
+  Timing            150.02
+                    3.57 (Presolve)
+                        MIP    time [calls] = 2.19 [1]
+                        subMIP time [calls] = 1.38 [3]
+                    146.44 (Solve)
+                        MIP    time [calls] = 133.58 [1]
+                        subMIP time [calls] = 12.86 [3]
+                    0.00 (Postsolve)
+                        MIP    time [calls] = 0.00 [1]
+                        subMIP time [calls] = 0.00 [3]
+  Max sub-MIP depth 6
+  Nodes             81
+  Repair LPs        0
+  LP iterations     269189
+                    141236 (strong br.)
+                    19697 (separation)
+                    44913 (heuristics)
+WARNING: Loading a SolverResults object with an 'aborted' status, but
+containing a solution
+Iteration: 1, objective: 281.36, termination: maxTimeLimit
+Base objective: 281.3601013130576
+Total track distance: 281.3601013130576
+Squared radial distance: 20800.0
+Evaluated objective: 521.3601013130576
+Detected crossings: 6
+New crossing constraints: 6
+MIP has 4340 rows; 13642 cols; 43857 nonzeros; 631 integer variables (631 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+01, 4e+01]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Assessing feasibility of MIP using primal feasibility and integrality tolerance of       1e-06
+Solution has               num          max          sum
+Col     infeasibilities      0            0            0
+Integer infeasibilities      0    1.776e-15    2.665e-15
+Row     infeasibilities      0            0            0
+Row     residuals            0            0            0
+Presolving model
+4181 rows, 13452 cols, 43290 nonzeros 0s
+3794 rows, 12593 cols, 42353 nonzeros 2s
+Presolve reductions: rows 3794(-546); columns 12593(-1049); nonzeros 42353(-1504) 
+
+MIP start solution is feasible, objective value is 521.360101313
+
+Solving MIP model with:
+   3794 rows
+   12593 cols (580 binary, 0 integer, 66 implied int., 11947 continuous, 0 domain fixed)
+   42353 nonzeros
+   Thread count 2 (of 4 threads). Using 1 max workers. Parallel search off
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ J       0       0         0   0.00%   -inf            521.3601013        Large        0      0      0         0     2.4s
+ R       0       0         0   0.00%   236.9938219     331.1547503       28.43%        0      0      0      7598     5.1s
+         0       0         0   0.00%   238.4618925     331.1547503       27.99%     1709     83    120     12663    10.6s
+         0       0         0   0.00%   238.8850752     331.1547503       27.86%     4534    160    120     17249    15.8s
+         0       0         0   0.00%   239.1185629     331.1547503       27.79%     7148    228    120     21115    20.8s
+         0       0         0   0.00%   239.2962016     331.1547503       27.74%     8855    274    120     25277    26.1s
+ L       0       0         0   0.00%   239.3344414     286.2900412       16.40%     9314    287    120     27093    39.2s
+ T       0       0         0   0.00%   239.3344414     285.522496        16.18%     8513    147    120     71953   106.6s
+        24       2         8   2.39%   239.3344414     285.522496        16.18%     8528    147    277    209964   111.7s
+        48       2        20   2.77%   239.3344414     285.522496        16.18%     8543    147    419    219489   116.8s
+        66       2        30   2.98%   239.3344414     285.522496        16.18%     8574    147    617    230868   122.9s
+ T      76       3        34   4.25%   239.3344414     283.449686        15.56%     8582    147    719    235686   126.0s
+ T      79       3        36   4.44%   239.3344414     283.3574372       15.54%     8590    147    793    237144   128.0s
+        97       3        45   5.81%   239.3344414     283.3574372       15.54%     8614    147    933    252675   133.9s
+       103       9        48   5.96%   239.7268809     283.3574372       15.40%     9510    309    938    272034   150.0s
+       103       9        48   5.96%   239.7268809     283.3574372       15.40%     9510    309    938    272034   150.0s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      283.357437242
+  Dual bound        239.726880948
+  Gap               15.4% (tolerance: 0.01%)
+  P-D integral      30.1429226878
+  Solution status   feasible
+                    283.357437242 (objective)
+                    0 (bound viol.)
+                    1.11022302463e-15 (int. viol.)
+                    0 (row viol.)
+  Timing            150.02
+                    2.82 (Presolve)
+                        MIP    time [calls] = 2.18 [1]
+                        subMIP time [calls] = 0.65 [5]
+                    147.19 (Solve)
+                        MIP    time [calls] = 137.22 [1]
+                        subMIP time [calls] = 9.97 [4]
+                    0.00 (Postsolve)
+                        MIP    time [calls] = 0.00 [1]
+                        subMIP time [calls] = 0.00 [5]
+  Max sub-MIP depth 8
+  Nodes             103
+  Repair LPs        0
+  LP iterations     272034
+                    141844 (strong br.)
+                    29176 (separation)
+                    44860 (heuristics)
+WARNING: Loading a SolverResults object with an 'aborted' status, but
+containing a solution
+Iteration: 2, objective: 283.36, termination: maxTimeLimit
+Base objective: 283.35743724198136
+Total track distance: 283.35743724198136
+Squared radial distance: 18700.0
+Evaluated objective: 523.3574372419814
+Detected crossings: 6
+New crossing constraints: 6
+MIP has 4346 rows; 13648 cols; 43875 nonzeros; 631 integer variables (631 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+01, 4e+01]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Assessing feasibility of MIP using primal feasibility and integrality tolerance of       1e-06
+Solution has               num          max          sum
+Col     infeasibilities      0            0            0
+Integer infeasibilities      0     1.11e-15     1.11e-15
+Row     infeasibilities      0            0            0
+Row     residuals            0            0            0
+Presolving model
+4187 rows, 13458 cols, 43308 nonzeros 0s
+3800 rows, 12599 cols, 42371 nonzeros 1s
+Presolve reductions: rows 3800(-546); columns 12599(-1049); nonzeros 42371(-1504) 
+
+MIP start solution is feasible, objective value is 523.357437242
+
+Solving MIP model with:
+   3800 rows
+   12599 cols (580 binary, 0 integer, 66 implied int., 11953 continuous, 0 domain fixed)
+   42371 nonzeros
+   Thread count 2 (of 4 threads). Using 1 max workers. Parallel search off
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               523.3574372      100.00%        0      0      0         0     2.2s
+ R       0       0         0   0.00%   236.9938219     331.1547503       28.43%        0      0      0      6878     4.6s
+         0       0         0   0.00%   238.480263      331.1547503       27.99%     1461     81    120     12043     9.6s
+         0       0         0   0.00%   238.9472006     331.1547503       27.84%     4664    143    120     17220    14.9s
+         0       0         0   0.00%   239.1665384     331.1547503       27.78%     7938    257    120     21348    20.0s
+         0       0         0   0.00%   239.3324585     331.1547503       27.73%     9834    328    120     25696    25.2s
+ L       0       0         0   0.00%   239.4077713     289.2418993       17.23%    10308    318    120     28008    36.9s
+         3       0         1  25.00%   239.4077713     289.2418993       17.23%     9204    133    134    188660   101.7s
+        16       0         6  38.28%   239.4077713     289.2418993       17.23%     9216    133    276    199853   107.4s
+        22       0        10  42.97%   239.4077713     289.2418993       17.23%     9251    133    541    209284   112.5s
+        29       0        13  53.12%   239.4077713     289.2418993       17.23%     9260    133    647    226219   120.9s
+        41       0        19  58.98%   239.4077713     289.2418993       17.23%     9275    133    812    235651   126.1s
+        57       0        26  61.04%   239.4077713     289.2418993       17.23%     9294    133    976    250420   133.5s
+ T      59       0        27  61.08%   239.4077713     288.2208501       16.94%     9296    133    994    251075   134.1s
+ T      68       0        32  61.23%   239.4077713     287.9705514       16.86%     9305    133   1084    254087   136.7s
+        81       1        38  62.22%   239.4077713     287.9705514       16.86%     9319    133   1130    265961   142.0s
+        85       1        41  62.28%   239.4077713     287.9705514       16.86%     9344    133   1291    275461   147.2s
+        89       5        43  62.30%   239.4271974     287.9705514       16.86%     9345    133   1292    281398   150.0s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      287.970551397
+  Dual bound        239.427197383
+  Gap               16.86% (tolerance: 0.01%)
+  P-D integral      30.7481793944
+  Solution status   feasible
+                    287.970551397 (objective)
+                    0 (bound viol.)
+                    4.97756786897e-14 (int. viol.)
+                    0 (row viol.)
+  Timing            150.01
+                    2.73 (Presolve)
+                        MIP    time [calls] = 2.06 [1]
+                        subMIP time [calls] = 0.67 [3]
+                    147.28 (Solve)
+                        MIP    time [calls] = 138.69 [1]
+                        subMIP time [calls] = 8.59 [3]
+                    0.00 (Postsolve)
+                        MIP    time [calls] = 0.00 [1]
+                        subMIP time [calls] = 0.00 [3]
+  Max sub-MIP depth 6
+  Nodes             89
+  Repair LPs        0
+  LP iterations     281398
+                    148169 (strong br.)
+                    21130 (separation)
+                    39250 (heuristics)
+WARNING: Loading a SolverResults object with an 'aborted' status, but
+containing a solution
+Iteration: 3, objective: 287.97, termination: maxTimeLimit
+Base objective: 287.97055139660824
+Total track distance: 287.97055139660824
+Squared radial distance: 15299.99999999985
+Evaluated objective: 527.9705513966082
+Detected crossings: 6
+New crossing constraints: 6
+MIP has 4352 rows; 13654 cols; 43893 nonzeros; 631 integer variables (631 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+01, 4e+01]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Assessing feasibility of MIP using primal feasibility and integrality tolerance of       1e-06
+Solution has               num          max          sum
+Col     infeasibilities      0            0            0
+Integer infeasibilities      0    4.978e-14    1.515e-12
+Row     infeasibilities      0            0            0
+Row     residuals            0            0            0
+Presolving model
+4193 rows, 13464 cols, 43326 nonzeros 0s
+3806 rows, 12605 cols, 42389 nonzeros 1s
+Presolve reductions: rows 3806(-546); columns 12605(-1049); nonzeros 42389(-1504) 
+
+MIP start solution is feasible, objective value is 527.970551397
+
+Solving MIP model with:
+   3806 rows
+   12605 cols (580 binary, 0 integer, 66 implied int., 11959 continuous, 0 domain fixed)
+   42389 nonzeros
+   Thread count 2 (of 4 threads). Using 1 max workers. Parallel search off
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               527.9705514      100.00%        0      0      0         0     2.2s
+ R       0       0         0   0.00%   236.9938219     331.1547503       28.43%        0      0      0      7218     4.7s
+         0       0         0   0.00%   238.3631001     331.1547503       28.02%     1307     64    120     12040     9.8s
+         0       0         0   0.00%   238.7894065     331.1547503       27.89%     4496    144    120     16154    14.9s
+         0       0         0   0.00%   239.1019567     331.1547503       27.80%     7215    241    120     20505    20.1s
+         0       0         0   0.00%   239.2957654     331.1547503       27.74%     9265    277    120     24567    25.6s
+ L       0       0         0   0.00%   239.3601874     291.0313281       17.75%     9986    289    120     26312    37.2s
+         6       0         1   3.12%   239.3601874     291.0313281       17.75%     8814    146    136    186778    99.5s
+        14       0         6  18.75%   239.3601874     291.0313281       17.75%     8836    146    332    198143   105.1s
+        25       0        12  37.50%   239.3601874     291.0313281       17.75%     8863    146    522    208469   110.7s
+        34       0        16  56.25%   239.3601874     291.0313281       17.75%     8875    146    631    225197   118.7s
+        60       0        25  68.76%   239.3601874     291.0313281       17.75%     8884    146    737    247011   129.2s
+        69       0        30  68.76%   239.3601874     291.0313281       17.75%     8896    146    880    257278   134.4s
+        82       0        36  68.78%   239.3601874     291.0313281       17.75%     8902    146   1008    268261   139.7s
+ T      82       0        36  68.78%   239.3601874     289.8926715       17.43%     8902    146   1011    268261   140.0s
+       100       9        46  68.79%   239.3894935     289.8926715       17.42%     8924    146   1180    279122   145.5s
+       101       9        47  68.79%   240.6460474     289.8926715       16.99%     8141    241   1180    284591   150.0s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      289.892671509
+  Dual bound        240.646047418
+  Gap               16.99% (tolerance: 0.01%)
+  P-D integral      31.4497364532
+  Solution status   feasible
+                    289.892671509 (objective)
+                    0 (bound viol.)
+                    5.16444378847e-14 (int. viol.)
+                    0 (row viol.)
+  Timing            150.01
+                    2.71 (Presolve)
+                        MIP    time [calls] = 2.05 [1]
+                        subMIP time [calls] = 0.66 [8]
+                    147.29 (Solve)
+                        MIP    time [calls] = 139.22 [1]
+                        subMIP time [calls] = 8.07 [6]
+                    0.00 (Postsolve)
+                        MIP    time [calls] = 0.00 [1]
+                        subMIP time [calls] = 0.00 [8]
+  Max sub-MIP depth 8
+  Nodes             101
+  Repair LPs        0
+  LP iterations     284591
+                    146610 (strong br.)
+                    22415 (separation)
+                    38463 (heuristics)
+WARNING: Loading a SolverResults object with an 'aborted' status, but
+containing a solution
+Iteration: 4, objective: 289.89, termination: maxTimeLimit
+Base objective: 289.8926715090147
+Total track distance: 289.8926715090147
+Squared radial distance: 21999.99999999994
+Evaluated objective: 449.8926715090147
+Detected crossings: 4
+New crossing constraints: 4
+MIP has 4356 rows; 13658 cols; 43905 nonzeros; 631 integer variables (631 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+01, 4e+01]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Assessing feasibility of MIP using primal feasibility and integrality tolerance of       1e-06
+Solution has               num          max          sum
+Col     infeasibilities      0            0            0
+Integer infeasibilities      0    5.164e-14    3.512e-13
+Row     infeasibilities      0            0            0
+Row     residuals            0            0            0
+Presolving model
+4197 rows, 13468 cols, 43338 nonzeros 0s
+3810 rows, 12609 cols, 42401 nonzeros 1s
+Presolve reductions: rows 3810(-546); columns 12609(-1049); nonzeros 42401(-1504) 
+
+MIP start solution is feasible, objective value is 449.892671509
+
+Solving MIP model with:
+   3810 rows
+   12609 cols (580 binary, 0 integer, 66 implied int., 11963 continuous, 0 domain fixed)
+   42401 nonzeros
+   Thread count 2 (of 4 threads). Using 1 max workers. Parallel search off
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   0               449.8926715      100.00%        0      0      0         0     2.3s
+ R       0       0         0   0.00%   236.9938219     331.1547503       28.43%        0      0      0      7812     4.9s
+         0       0         0   0.00%   238.3961927     331.1547503       28.01%     1545     81    120     12744     9.9s
+         0       0         0   0.00%   238.7946299     331.1547503       27.89%     5276    173    120     16909    14.9s
+         0       0         0   0.00%   239.0534614     331.1547503       27.81%     8909    276    120     21263    20.3s
+         0       0         0   0.00%   239.2055685     331.1547503       27.77%     9947    294    120     25362    25.4s
+ L       0       0         0   0.00%   239.2761028     296.0751307       19.18%    10152    297    120     27084    38.1s
+         5       0         1   6.25%   239.2761028     296.0751307       19.18%     9567    149    147    194589   102.4s
+        18       0         7  26.56%   239.2761028     296.0751307       19.18%     9584    149    314    204916   107.7s
+        27       0        12  29.69%   239.2761028     296.0751307       19.18%     9602    149    467    215497   113.1s
+        34       0        16  35.94%   239.2761028     296.0751307       19.18%     9616    149    572    226048   118.3s
+        42       0        20  45.31%   239.2761028     296.0751307       19.18%     9634    149    713    237234   123.9s
+        50       0        25  50.00%   239.2761028     296.0751307       19.18%     9664    149    901    248422   130.0s
+        56       0        26  51.56%   239.2761028     296.0751307       19.18%     9667    149    940    264157   137.6s
+        69       0        33  55.47%   239.2761028     296.0751307       19.18%     9683    149   1098    274122   142.7s
+ T      69       0        33  55.47%   239.2761028     282.7828248       15.39%     9684    149   1106    274122   144.0s
+        86       1        41  58.89%   239.2761028     282.7828248       15.39%     9699    149   1242    288068   149.8s
+        87       5        42  58.89%   239.3046202     282.7828248       15.38%     9699    149   1242    288368   150.0s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      282.782824811
+  Dual bound        239.304620213
+  Gap               15.38% (tolerance: 0.01%)
+  P-D integral      33.0860314316
+  Solution status   feasible
+                    282.782824811 (objective)
+                    0 (bound viol.)
+                    2.45359288442e-14 (int. viol.)
+                    0 (row viol.)
+  Timing            150.01
+                    2.63 (Presolve)
+                        MIP    time [calls] = 2.04 [1]
+                        subMIP time [calls] = 0.58 [3]
+                    147.38 (Solve)
+                        MIP    time [calls] = 137.41 [1]
+                        subMIP time [calls] = 9.96 [3]
+                    0.00 (Postsolve)
+                        MIP    time [calls] = 0.00 [1]
+                        subMIP time [calls] = 0.00 [3]
+  Max sub-MIP depth 6
+  Nodes             87
+  Repair LPs        0
+  LP iterations     288368
+                    147840 (strong br.)
+                    19272 (separation)
+                    45223 (heuristics)
+WARNING: Loading a SolverResults object with an 'aborted' status, but
+containing a solution
+Iteration: 5, objective: 282.78, termination: maxTimeLimit
+Base objective: 282.7828248108773
+Total track distance: 282.7828248108773
+Squared radial distance: 19900.000000000062
+Evaluated objective: 522.7828248108773
+Detected crossings: 6
+Iterations: 5
+Termination: maxTimeLimit
+Stop reason: iteration_limit
+Crossing constraints added: 22
+Best iteration: 4
+Best objective: 289.8926715090147
+Best incumbent termination: maxTimeLimit
+Detected crossings: 4
+Diagnostic layout only: crossings remain.
+Best MILP objective: 289.8926715090147
+Best evaluated objective: 449.8926715090147
+Total track distance: 289.8926715090147
+Squared radial distance: 21999.99999999994
+Airport Central -> R0002_S00017
+Airport Parkway -> R0003_S00000
+Berrily -> R0004_S00030
+Elsemere Junction -> R0003_S00024
+Hampton Hargate -> R0004_S00000
+Leighton Stepford Road -> R0002_S00000
+Morganstown -> R0002_S00018
+St Helens Bridge -> R0003_S00023
+Stepford Central -> R0004_S00028
+Stepford East -> R0004_S00029
+Terminal 1 -> R0003_S00022
+Terminal 2 -> R0002_S00016
+Terminal 3 -> R0003_S00021
+Water Newton -> R0001_S00000
+Station assignments saved to: ../model_output/station_assignments_3.json
