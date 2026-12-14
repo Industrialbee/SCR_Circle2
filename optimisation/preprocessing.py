@@ -250,10 +250,19 @@ def prune_key_station_locations(valid_station_locations, key_station, reference_
     if (station != key_station or location in reference_set )
     ]
 
+def limit_potential_max_ring(potential_locations, config):
+    #return [loc for loc in potential_locations["Locations"] if  loc['Ring']<=config.preprocessing['max_usable_ring']]
+    return {**potential_locations, "Locations": [loc for loc in potential_locations["Locations"] if loc.get("Ring", 0) <= config.preprocessing["max_usable_ring"]]}
+    
 def preprocess(config, network_data):
-    potential_locations = network_data.locations
+    #potential_locations = network_data.locations
+    #print("len network_data.locations: ",len(network_data.locations))
+    potential_locations = limit_potential_max_ring(network_data.locations, config)
+    #print("Potential Location type: ", type(potential_locations)) 
+    print("Potential Locations within Max_Ring: ", len(potential_locations["Locations"])) 
     stations = network_data.stations
     edges = network_data.edges
+    
     # 1. Construct location graph
     location_graph = build_location_graph(potential_locations,  config.geometry)
     location_names = location_graph["location_names"]

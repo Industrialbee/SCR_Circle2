@@ -19,8 +19,9 @@
     "common_neighbour": true,
     "combined_neighbour_capacity": true,
     "early_key_station_pruning": true,    
-    "iterative_eligibility_pruning": true
-},
+    "iterative_eligibility_pruning": true,
+    "max_usable_ring": 4 
+    },
 
 "constraints": {
     "same_ring_blocking": true,
@@ -38,8 +39,8 @@
 
   "solver": {
     "name": "appsi_highs",
-    "time_limit": 90,
-    "max_crossing_iterations": 3,
+    "time_limit": 150,
+    "max_crossing_iterations": 1,
     "warm_start": true
     },
 
@@ -51,6 +52,6 @@
   },
 
   "objective": {
-   	"type": "radial_squared"
-}
+   	"type": "distance"
+  }
 }

@@ -1,0 +1,184 @@
+Model configuration:
+{
+  "operator": "AirLink",
+  "geometry": {
+    "max_distance_multiplier": 3.0,
+    "max_ring_difference": 3
+  },
+  "filepaths": {
+    "Station_pair_json_path": "data_gather/station_pairs.json",
+    "Potential_stations_json_path": "potential_locations/potential_station_locations.json",
+    "MPS_path": "model_output/station_placement_v3.mps",
+    "Assignment_path": "model_output/station_assignments_3.json",
+    "Model_output": "model_output"
+  },
+  "preprocessing": {
+    "degree_feasibility": true,
+    "common_neighbour": true,
+    "combined_neighbour_capacity": true,
+    "early_key_station_pruning": true,
+    "iterative_eligibility_pruning": true,
+    "max_usable_ring": 4
+  },
+  "constraints": {
+    "same_ring_blocking": true,
+    "blocking_by_physical_link": true,
+    "individual_blocking_constraints": true,
+    "key_station_symmetry": true,
+    "crossing_generation": true,
+    "physical_link_endpoint_inequalities": true
+  },
+  "symmetry": {
+    "key_station_mode": "degree",
+    "key_station": "Stepford Central"
+  },
+  "solver": {
+    "name": "appsi_highs",
+    "time_limit": 150,
+    "max_crossing_iterations": 1,
+    "warm_start": true
+  },
+  "output": {
+    "write_station_json": true,
+    "write_location_json": true,
+    "write_mps": false,
+    "write_results": true
+  },
+  "objective": {
+    "type": "radial_squared"
+  }
+}
+From station pairs file:  /home/industrious-bee/pCloudDrive/Documents/Work & career documents/Medium/SCR_Circle2/data_gather/station_pairs.json
+Station pairs loaded:  174
+Station edges loaded:  23
+Station names loaded:  14
+From potential locations file:  /home/industrious-bee/pCloudDrive/Documents/Work & career documents/Medium/SCR_Circle2/potential_locations/potential_station_locations.json
+No of potential locations loaded:  220
+Maximum distance between adjacent stations constraint:  30.0
+Potential Locations within Max_Ring:  88
+Key station: Airport Parkway
+Reference locations: ['R0001_S00000', 'R0002_S00018', 'R0003_S00000', 'R0004_S00030']
+Key station x indices removed: 84
+Eligibility pruning pass 1: 406 x and 13,410 z indices removed
+Eligibility pruning pass 2: 110 x and 1,832 z indices removed
+Eligibility pruning pass 3: 1 x and 0 z indices removed
+Eligibility pruning pass 4: 0 x and 0 z indices removed
+Total unsupported x indices removed: 517
+Total unsupported z indices removed: 15242
+Blocking locations: 147
+Blocking constraints: 147
+Preprocessing time: 0.228s
+Valid x indices: 631
+Valid z indices: 12198
+Physical links: 719
+Blocking groups: 147
+{'type': 'radial_squared'}
+Model construction time: 0.178s
+NVARS: 13636
+NCONSTRAINTS: 4334
+Running HiGHS 1.15.1 (git hash: 04024d7): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+MIP has 4334 rows; 13636 cols; 43839 nonzeros; 631 integer variables (631 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [4e+02, 2e+03]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+4175 rows, 13446 cols, 43272 nonzeros 0s
+3790 rows, 12595 cols, 42369 nonzeros 2s
+Presolve reductions: rows 3790(-544); columns 12595(-1041); nonzeros 42369(-1470) 
+
+Solving MIP model with:
+   3790 rows
+   12595 cols (581 binary, 0 integer, 66 implied int., 11948 continuous, 0 domain fixed)
+   42369 nonzeros
+   Thread count 2 (of 4 threads). Using 1 max workers. Parallel search off
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ J       0       0         0   0.00%   -inf            18700              Large        0      0      0         0     2.4s
+ R       0       0         0   0.00%   7697.222222     16400             53.07%        0      0      0     48890    16.9s
+         0       0         0   0.00%   7734.171908     16400             52.84%      165     21      0     60054    23.2s
+ C       0       0         0   0.00%   7890.909091     15700             49.74%      265     36      0     70147    28.7s
+         0       0         0   0.00%   7910.747664     15700             49.61%      308     46      0     76514    34.1s
+         0       0         0   0.00%   7933.333333     15700             49.47%      443     68      0     82671    39.5s
+         0       0         0   0.00%   7947.761655     15700             49.38%      526     70      0     88559    45.1s
+ L       0       0         0   0.00%   7949.646717     9100              12.64%      615     70      0     90407   108.5s
+
+24.1% inactive integer columns, restarting
+Model after restart has 2669 rows, 8555 cols (434 bin., 0 int., 50 impl., 8071 cont., 0 dom.fix.), and 28824 nonzeros
+
+         0       0         0   0.00%   7949.646717     9100              12.64%       37      0      0    408102   109.9s
+         0       0         0   0.00%   7949.646717     9100              12.64%       37     30      7    445970   120.3s
+
+2.8% inactive integer columns, restarting
+Model after restart has 2594 rows, 8250 cols (419 bin., 0 int., 48 impl., 7783 cont., 0 dom.fix.), and 27824 nonzeros
+
+         0       0         0   0.00%   7952.359383     9100              12.61%       52      0      0    449967   126.0s
+         0       0         0   0.00%   7952.359383     9100              12.61%       52     39      2    476681   133.5s
+         2       2         1   0.00%   7952.360756     9100              12.61%      225     57      2    536534   150.0s
+         2       2         1   0.00%   7952.360756     9100              12.61%      225     57      2    536534   150.0s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      9100
+  Dual bound        7952.36075613
+  Gap               12.61% (tolerance: 0.01%)
+  P-D integral      65.2587452632
+  Solution status   feasible
+                    9100 (objective)
+                    0 (bound viol.)
+                    1.28785870857e-14 (int. viol.)
+                    0 (row viol.)
+  Timing            150.01
+                    4.01 (Presolve)
+                        MIP    time [calls] = 2.25 [1]
+                        subMIP time [calls] = 1.76 [7]
+                    146.00 (Solve)
+                        MIP    time [calls] = 87.67 [1]
+                        subMIP time [calls] = 58.33 [2]
+                    0.00 (Postsolve)
+                        MIP    time [calls] = 0.00 [1]
+                        subMIP time [calls] = 0.00 [7]
+  Max sub-MIP depth 6
+  Nodes             2
+  Repair LPs        0
+  LP iterations     536534
+                    58302 (strong br.)
+                    47152 (separation)
+                    317608 (heuristics)
+WARNING: Loading a SolverResults object with an 'aborted' status, but
+containing a solution
+Iteration: 1, objective: 9100.00, termination: maxTimeLimit
+Detected crossings: 19
+Iterations: 1
+Termination: maxTimeLimit
+Stop reason: iteration_limit
+Crossing constraints added: 0
+Best iteration: 1
+Best objective: 9099.999999999996
+Best incumbent termination: maxTimeLimit
+Detected crossings: 19
+Diagnostic layout only: crossings remain.
+Airport Central -> R0002_S00000
+Airport Parkway -> R0001_S00000
+Berrily -> R0002_S00015
+Elsemere Junction -> R0002_S00016
+Hampton Hargate -> R0002_S00003
+Leighton Stepford Road -> R0002_S00002
+Morganstown -> R0002_S00017
+St Helens Bridge -> R0001_S00010
+Stepford Central -> R0001_S00011
+Stepford East -> R0001_S00012
+Terminal 1 -> R0002_S00001
+Terminal 2 -> R0001_S00002
+Terminal 3 -> R0001_S00003
+Water Newton -> R0001_S00001
+Station assignments saved to: /home/industrious-bee/pCloudDrive/Documents/Work & career documents/Medium/SCR_Circle2/model_output/station_assignments_3.json

@@ -1,0 +1,97 @@
+Model configuration:
+{
+  "operator": "AirLink",
+  "geometry": {
+    "max_distance_multiplier": 3.0,
+    "max_ring_difference": 3
+  },
+  "filepaths": {
+    "Station_pair_json_path": "data_gather/station_pairs.json",
+    "Potential_stations_json_path": "potential_locations/potential_station_locations.json",
+    "MPS_path": "model_output/station_placement_v3.mps",
+    "Assignment_path": "model_output/station_assignments_3.json",
+    "Model_output": "model_output"
+  },
+  "preprocessing": {
+    "degree_feasibility": true,
+    "common_neighbour": true,
+    "combined_neighbour_capacity": true,
+    "early_key_station_pruning": true,
+    "iterative_eligibility_pruning": true,
+    "max_usable_ring": 4
+  },
+  "constraints": {
+    "same_ring_blocking": true,
+    "blocking_by_physical_link": true,
+    "individual_blocking_constraints": true,
+    "key_station_symmetry": true,
+    "crossing_generation": true,
+    "physical_link_endpoint_inequalities": true
+  },
+  "symmetry": {
+    "key_station_mode": "degree",
+    "key_station": "Stepford Central"
+  },
+  "solver": {
+    "name": "appsi_highs",
+    "time_limit": 150,
+    "max_crossing_iterations": 1,
+    "warm_start": true
+  },
+  "output": {
+    "write_station_json": true,
+    "write_location_json": true,
+    "write_mps": false,
+    "write_results": true
+  },
+  "objective": {
+    "type": "radial_squared"
+  }
+}
+From station pairs file:  /home/industrious-bee/pCloudDrive/Documents/Work & career documents/Medium/SCR_Circle2/data_gather/station_pairs.json
+Station pairs loaded:  174
+Station edges loaded:  23
+Station names loaded:  14
+From potential locations file:  /home/industrious-bee/pCloudDrive/Documents/Work & career documents/Medium/SCR_Circle2/potential_locations/potential_station_locations.json
+No of potential locations loaded:  220
+Maximum distance between adjacent stations constraint:  30.0
+len network_data.locations:  6
+max usable ring:  4
+type of PL:  <class 'dict'>
+type of locations:  <class 'list'>
+type of location 0:  <class 'dict'>
+potential location 0:  {'Location': 'R0001_S00000', 'Ring': 1, 'Slot': 0, 'Theta': 0.0, 'Radius': 20, 'ArcSpacing': 9.666438934122441, 'X': 20.0, 'Y': 0.0}
+potential location 0 Ring:  1
+6
+Key station: Airport Parkway
+Reference locations: ['R0001_S00000', 'R0002_S00018', 'R0003_S00000', 'R0004_S00030', 'R0005_S00000', 'R0006_S00000', 'R0007_S00000']
+Key station x indices removed: 213
+Eligibility pruning pass 1: 1,183 x and 45,702 z indices removed
+Eligibility pruning pass 2: 545 x and 10,098 z indices removed
+Eligibility pruning pass 3: 45 x and 0 z indices removed
+Eligibility pruning pass 4: 0 x and 0 z indices removed
+Total unsupported x indices removed: 1773
+Total unsupported z indices removed: 55800
+Blocking locations: 252
+Blocking constraints: 252
+Preprocessing time: 0.642s
+Valid x indices: 1094
+Valid z indices: 23944
+Physical links: 1479
+Blocking groups: 252
+{'type': 'radial_squared'}
+Model construction time: 0.336s
+NVARS: 26737
+NCONSTRAINTS: 8239
+Running HiGHS 1.15.1 (git hash: 04024d7): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+MIP has 8239 rows; 26737 cols; 85590 nonzeros; 1094 integer variables (1094 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [4e+02, 6e+03]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+7907 rows, 26374 cols, 84619 nonzeros 0s
+7108 rows, 24971 cols, 83754 nonzeros 2s
+Presolve reductions: rows 7108(-1131); columns 24971(-1766); nonzeros 83754(-1836) 
