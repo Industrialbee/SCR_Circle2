@@ -1,0 +1,203 @@
+Model configuration:
+{
+  "operator": "AirLink",
+  "geometry": {
+    "max_distance_multiplier": 3.0,
+    "max_ring_difference": 3
+  },
+  "filepaths": {
+    "Station_pair_json_path": "data_gather/station_pairs.json",
+    "Potential_stations_json_path": "potential_locations/potential_station_locations.json",
+    "MPS_path": "model_output/station_placement_v3.mps",
+    "Assignment_path": "model_output/station_assignments_3.json",
+    "Model_output": "model_output"
+  },
+  "preprocessing": {
+    "degree_feasibility": true,
+    "common_neighbour": true,
+    "combined_neighbour_capacity": true,
+    "early_key_station_pruning": true,
+    "iterative_eligibility_pruning": true,
+    "max_usable_ring": 4,
+    "check_planarity": true
+  },
+  "constraints": {
+    "same_ring_blocking": true,
+    "blocking_by_physical_link": true,
+    "individual_blocking_constraints": true,
+    "key_station_symmetry": true,
+    "crossing_generation": true,
+    "crossing_mode": "soft",
+    "crossing_scope": "exhaustive",
+    "physical_link_endpoint_inequalities": true
+  },
+  "symmetry": {
+    "key_station_mode": "degree",
+    "key_station": "Stepford Central"
+  },
+  "solver": {
+    "name": "appsi_highs",
+    "time_limit": 150,
+    "max_crossing_iterations": 3,
+    "warm_start": false
+  },
+  "output": {
+    "write_station_json": true,
+    "write_location_json": true,
+    "write_mps": false,
+    "write_results": true
+  },
+  "objective": {
+    "type": "distance",
+    "crossing_penalty": 20.0
+  }
+}
+From station pairs file:  ../data_gather/station_pairs.json
+Station pairs loaded:  174
+Station edges loaded:  23
+Station names loaded:  14
+From potential locations file:  ../potential_locations/potential_station_locations.json
+No of potential locations loaded:  220
+Maximum distance between adjacent stations constraint:  30.0
+Network planar: False
+A crossing-free planar embedding is impossible.
+Non-planar certificate stations:  8
+Non-planar certificate edges:  11
+Non-planar subgraph:
+  Airport Central -- Morganstown
+  Airport Central -- Stepford Central
+  Airport Parkway -- Berrily
+  Airport Parkway -- Morganstown
+  Airport Parkway -- Stepford East
+  Berrily -- St Helens Bridge
+  Elsemere Junction -- Morganstown
+  Elsemere Junction -- St Helens Bridge
+  Elsemere Junction -- Stepford East
+  St Helens Bridge -- Stepford Central
+  Stepford Central -- Stepford East
+Potential Locations within Max_Ring:  88
+Key station: Airport Parkway
+Reference locations: ['R0001_S00000', 'R0002_S00018', 'R0003_S00000', 'R0004_S00030']
+Key station x indices removed: 84
+Eligibility pruning pass 1: 406 x and 13,410 z indices removed
+Eligibility pruning pass 2: 110 x and 1,832 z indices removed
+Eligibility pruning pass 3: 1 x and 0 z indices removed
+Eligibility pruning pass 4: 0 x and 0 z indices removed
+Total unsupported x indices removed: 517
+Total unsupported z indices removed: 15242
+Blocking locations: 147
+Blocking constraints: 147
+Preprocessing time: 1.831s
+Valid x indices: 631
+Valid z indices: 12198
+Physical links: 719
+Blocking groups: 147
+Model construction time: 1.271s
+NVARS: 13636
+NCONSTRAINTS: 4334
+Exhaustive crossing constraints: 5452
+Revised NVARS: 19088
+Revised NCONSTRAINTS: 9786
+Running HiGHS 1.15.1 (git hash: 04024d7): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+MIP has 9786 rows; 19088 cols; 60195 nonzeros; 631 integer variables (631 binary)
+Coefficient ranges:
+  Matrix  [1e+00, 1e+00]
+  Cost    [1e+01, 3e+01]
+  Bound   [1e+00, 1e+00]
+  RHS     [1e+00, 1e+00]
+Presolving model
+9611 rows, 18882 cols, 59580 nonzeros 0s
+9463 rows, 18333 cols, 58548 nonzeros 9s
+Presolve reductions: rows 9463(-323); columns 18333(-755); nonzeros 58548(-1647) 
+
+Solving MIP model with:
+   9463 rows
+   18333 cols (583 binary, 0 integer, 66 implied int., 17684 continuous, 0 domain fixed)
+   58548 nonzeros
+   Thread count 2 (of 4 threads). Using 1 max workers. Parallel search off
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+ J       0       0         0   0.00%   -inf            4038.562683        Large        0      0      0         0    12.4s
+         0       0         0   0.00%   236.9938219     4038.562683       94.13%        0      0     18      7626    40.0s
+         0       0         0   0.00%   237.4957848     4038.562683       94.12%       57     10     18      8531    48.9s
+         0       0         0   0.00%   237.7190631     4038.562683       94.11%      145     19     18      9024    53.9s
+         0       0         0   0.00%   237.9759308     4038.562683       94.11%      399     38     18      9942    63.3s
+         0       0         0   0.00%   238.1527946     4038.562683       94.10%      651     52     36     10866    72.7s
+         0       0         0   0.00%   238.3184227     4038.562683       94.10%     1043     64     36     11909    83.2s
+         0       0         0   0.00%   238.4117743     4038.562683       94.10%     1503     78     36     12503    91.5s
+         0       0         0   0.00%   238.4923521     4038.562683       94.09%     1714     86     36     12985    96.7s
+         0       0         0   0.00%   238.57037       4038.562683       94.09%     1943     93     36     13502   103.1s
+         0       0         0   0.00%   238.6429724     4038.562683       94.09%     2151    101     36     14011   108.3s
+         0       0         0   0.00%   238.7455351     4038.562683       94.09%     2664    106     36     14881   118.3s
+         0       0         0   0.00%   238.7813892     4038.562683       94.09%     3122    116     36     15446   127.7s
+         0       0         0   0.00%   238.8054843     4038.562683       94.09%     3315    121     36     15722   133.0s
+         0       0         0   0.00%   238.8602414     4038.562683       94.09%     3693    124     36     16302   142.5s
+         0       0         0   0.00%   238.8932651     4038.562683       94.08%     3988    136     36     16785   148.2s
+         0       0         0   0.00%   238.8932651     4038.562683       94.08%     4176    149     36     16785   150.8s
+
+Solving report
+  Status            Time limit reached
+  Primal bound      4038.56268317
+  Dual bound        238.893265103
+  Gap               94.08% (tolerance: 0.01%)
+  P-D integral      131.555343402
+  Solution status   feasible
+                    4038.56268317 (objective)
+                    0 (bound viol.)
+                    0 (int. viol.)
+                    0 (row viol.)
+  Timing            150.82
+                    10.00 (Presolve)
+                    140.81 (Solve)
+                    0.00 (Postsolve)
+  Max sub-MIP depth 0
+  Nodes             0
+  Repair LPs        0
+  LP iterations     16785
+                    0 (strong br.)
+                    9159 (separation)
+                    0 (heuristics)
+WARNING: Loading a SolverResults object with an 'aborted' status, but
+containing a solution
+Iteration: 1, objective: 4038.56, termination: maxTimeLimit
+Base objective: 358.5626831667975
+Total track distance: 358.5626831667975
+Squared radial distance: 17100.0
+Evaluated objective: 598.5626831667976
+Detected crossings: 12
+Iterations: 1
+Termination: maxTimeLimit
+Stop reason: iteration_limit
+Crossing constraints added: 5452
+Best iteration: 1
+Best objective: 4038.5626831667973
+Best incumbent termination: maxTimeLimit
+Detected crossings: 12
+Diagnostic layout only: crossings remain.
+Best MILP objective: 4038.5626831667973
+Best evaluated objective: 598.5626831667976
+Total track distance: 358.5626831667975
+Squared radial distance: 17100.0
+Airport Central -> R0003_S00022
+Airport Parkway -> R0002_S00018
+Berrily -> R0002_S00000
+Elsemere Junction -> R0001_S00012
+Hampton Hargate -> R0001_S00011
+Leighton Stepford Road -> R0004_S00029
+Morganstown -> R0002_S00017
+St Helens Bridge -> R0003_S00023
+Stepford Central -> R0002_S00016
+Stepford East -> R0001_S00000
+Terminal 1 -> R0003_S00020
+Terminal 2 -> R0002_S00015
+Terminal 3 -> R0003_S00019
+Water Newton -> R0004_S00026
+Station assignments saved to: ../model_output/station_assignments_3.json
