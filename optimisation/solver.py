@@ -53,7 +53,7 @@ def get_used_crossings(used_links, location_lookup):
             crossings.append(geo.canonical_crossing(link_a, link_b))
     return crossings
 
-def add_crossing_constraints(model, crossings, added_crossings):
+def add_crossing_constraints(model, crossings, added_crossings, initialise_from_incumbent=True):
     new_count = 0
     soft_crossings = hasattr(model, "crossing_indicators")
     for crossing in sorted(crossings):
@@ -63,7 +63,12 @@ def add_crossing_constraints(model, crossings, added_crossings):
         if soft_crossings:
             crossing_var = (model.crossing_indicators.add())
             # Initialise for the current incumbent
-            crossing_var.set_value(1.0)
+            if initialise_from_incumbent:
+                value_a = pyo.value(model.w[link_a])
+                value_b = pyo.value(model.w[link_b])
+                crossing_var.set_value(max(0.0, min(1.0, value_a + value_b - 1.0)))
+            else:
+                crossing_var.set_value(1.0)
             model.crossing_links.add(model.w[link_a] + model.w[link_b] <= 1 + crossing_var )
         else:
             model.crossing_links.add(model.w[link_a] + model.w[link_b] <= 1)
@@ -117,6 +122,16 @@ def solve_model(model, prepared_data, config):
 
     best_solution = None
     added_crossings = set()
+    crossing_scope = config.constraints.get("crossing_scope", "iterative")
+    if crossing_scope not in ("iterative", "exhaustive"):
+        raise ValueError(f"Unknown crossing scope: {crossing_scope}")
+    if use_crossings and crossing_scope == "exhaustive":
+        all_crossings = get_used_crossings(sorted(prepared_data.physical_links), prepared_data.location_lookup)
+        new_count = add_crossing_constraints(model, all_crossings, added_crossings, initialise_from_incumbent=False)
+        print("Exhaustive crossing constraints:", new_count)
+        print("Revised NVARS:", model.nvariables())
+        print("Revised NCONSTRAINTS:", model.nconstraints())
+        max_iterations = 1
     stop_reason = "iteration_limit"
     for iteration in range(1, max_iterations + 1):
         has_solution, termination = solve_once(solver, model, warm_start=(iteration > 1  and config.solver.get("warm_start", False)))
@@ -158,6 +173,9 @@ def solve_model(model, prepared_data, config):
             break
         new_count = add_crossing_constraints(model, crossings, added_crossings)
         print(f"New crossing constraints: {new_count}")
+        if crossing_scope == "exhaustive":
+            stop_reason = "exhaustive_solve"
+            break
         if new_count == 0:
             if config.constraints.get("crossing_mode", "hard") == "soft":
                 stop_reason = "no_new_crossings_to_price"

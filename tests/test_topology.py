@@ -17,7 +17,7 @@ def test_non_planar_network():
     left = ["A", "B", "C"]
     right = ["D", "E", "F"]
     stations = left + right
-    edges = [s1, s2 ] if False else [(s1, s2) for s1 in left for s2 in right] 
+    edges = [(s1, s2) for s1 in left for s2 in right]
     is_planar, certificate = (topo.check_network_planarity(stations, edges))
     assert not is_planar
     assert certificate.number_of_nodes() == 6

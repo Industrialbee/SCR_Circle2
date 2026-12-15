@@ -31,6 +31,7 @@
     "key_station_symmetry": true,
     "crossing_generation": true,
     "crossing_mode": "soft",
+    "crossing_scope": "exhaustive",
     "physical_link_endpoint_inequalities": true
   },
 
@@ -41,8 +42,8 @@
 
   "solver": {
     "name": "appsi_highs",
-    "time_limit": 150,
-    "max_crossing_iterations": 5,
+    "time_limit": 750,
+    "max_crossing_iterations": 3,
     "warm_start": false
     },
 
@@ -55,6 +56,6 @@
 
   "objective": {
     "type": "distance",
-    "crossing_penalty": 20.0
+    "crossing_penalty": 40.0
   }
 }

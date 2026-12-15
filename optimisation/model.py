@@ -175,6 +175,15 @@ def add_crossing_components(model, config):
     if crossing_mode == "soft":
         model.crossing_indicators = pyo.VarList(bounds=(0, 1))
 
+def fix_stations_outside_neighbourhood(model, assignments, movable_stations):
+    assigned_locations = {row["Station"]: row["Location"] for row in assignments}
+    for station, location in model.STATION_LOCATIONS:
+        if station not in movable_stations:
+            assigned = int(location == assigned_locations[station])
+            model.x[station, location].fix(assigned)
+        else:
+            model.x[station, location].unfix()
+
 def build_model(prepared_data, config):
     model = pyo.ConcreteModel(name="Station placement")
     add_sets(model, prepared_data)

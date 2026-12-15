@@ -27,8 +27,8 @@ def main():
     if config.preprocessing.get("check_planarity", False):
         is_planar, certificate = (topo.check_network_planarity(network_data.stations, network_data.edges))
         outputs.print_planarity_results(is_planar,certificate)
-    if (not is_planar and config.constraints["crossing_generation"] and config.constraints.get("crossing_mode", "hard") == "hard"):
-        print("WARNING: The station network is non-planar. A crossing-free planar embedding is impossible.")
+        if (not is_planar and config.constraints["crossing_generation"] and config.constraints.get("crossing_mode", "hard") == "hard"):
+            print("WARNING: The station network is non-planar. A crossing-free planar embedding is impossible.")
         
     #prepared_data=prep.preprocess(config, network_data)
     # Preprocess
