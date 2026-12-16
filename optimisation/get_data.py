@@ -25,13 +25,21 @@ def load_json(path):
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
-def get_edges(station_pairs: list[dict], operatorfilter: str = "") -> list[tuple[str, str]]:
+#def get_edges(station_pairs: list[dict], operatorfilter: str = "") -> list[tuple[str, str]]:
+#Get list of station pairs data. If operator name filter supplied then filter to that operator only
+#    if operatorfilter=="" :
+#        edges = [(row["FirstStation"], row["SecondStation"]) for row in station_pairs]
+#    else:
+#        edges = [(row["FirstStation"], row["SecondStation"]) for row in station_pairs if row["Operator"] == operatorfilter]
+#    return edges
+
+def get_edges(station_pairs, operatorfilter=""):
     #Get list of station pairs data. If operator name filter supplied then filter to that operator only
-    if operatorfilter=="" :
-        edges = [(row["FirstStation"], row["SecondStation"]) for row in station_pairs]
-    else:
-        edges = [(row["FirstStation"], row["SecondStation"]) for row in station_pairs if row["Operator"] == operatorfilter]
-    return edges
+    edges = {
+        tuple(sorted((row["FirstStation"], row["SecondStation"])))
+        for row in station_pairs if (not operatorfilter or row["Operator"] == operatorfilter)}
+
+    return sorted(edges)
 
 def get_station_names(edges:list[tuple[str, str]])->list[str]:    
     #List of stations in operator routes

@@ -169,13 +169,13 @@ def solve_model(model, prepared_data, config):
             stop_reason = "no_crossings"
             break
         # Do not add constraints after the final solve
+        if crossing_scope == "exhaustive":
+            stop_reason = "exhaustive_solve"
+            break
         if iteration == max_iterations:
             break
         new_count = add_crossing_constraints(model, crossings, added_crossings)
         print(f"New crossing constraints: {new_count}")
-        if crossing_scope == "exhaustive":
-            stop_reason = "exhaustive_solve"
-            break
         if new_count == 0:
             if config.constraints.get("crossing_mode", "hard") == "soft":
                 stop_reason = "no_new_crossings_to_price"

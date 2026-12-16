@@ -1,5 +1,5 @@
 {
-  "operator": "AirLink",
+  "operator": "Waterline",
 
   "geometry": {
     "max_distance_multiplier": 3.0,
@@ -20,7 +20,7 @@
     "combined_neighbour_capacity": true,
     "early_key_station_pruning": true,    
     "iterative_eligibility_pruning": true,
-    "max_usable_ring": 4,
+    "max_usable_ring": 3,
      "check_planarity": true
     },
 
