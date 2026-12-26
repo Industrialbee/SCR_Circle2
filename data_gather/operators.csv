@@ -1,0 +1,6 @@
+Operator|Colour|MappingFile
+AirLink|#ec7d33|Airlink_manual mapping.csv
+Metro|#ee4044|Metro_manual mapping.csv
+Waterline|#34495E|Waterline_manual mapping.csv
+Stepford Connect|#0096ee|Stepford_Connect_manual mapping.csv
+Stepford Expfress|#ff0080|Express_manual mapping.csv
