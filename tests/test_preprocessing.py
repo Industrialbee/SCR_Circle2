@@ -1,6 +1,7 @@
 import pytest
 import preprocessing as prep
 import math
+from get_data import get_edges
 
 
 @pytest.mark.parametrize(
@@ -195,4 +196,13 @@ def test_prune_unsupported_infeasible():
     valid_z = []
 
     with pytest.raises(ValueError):
-        prep.prune_unsupported_assignments(valid_x, valid_z, edges )
+        prep.prune_unsupported_assignments(valid_x, valid_z, edges)
+
+def test_get_edges_deduplication():
+    station_pairs = [
+        {"Operator": "A", "FirstStation": "X", "SecondStation": "Y"},
+        {"Operator": "B", "FirstStation": "Y", "SecondStation": "X"},
+        {"Operator": "B", "FirstStation": "Y", "SecondStation": "Z" }
+    ]
+    assert get_edges(station_pairs) == [("X", "Y"), ("Y", "Z") ]
+    assert get_edges(station_pairs, "A") == [("X", "Y") ]
